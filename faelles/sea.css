@@ -127,3 +127,7 @@ button.btn.primary:hover{background:var(--accent-dark)}
 a.hcard{display:block}
 a.tilbage{display:inline-block;margin-bottom:14px;color:var(--accent-dark);font-weight:600;text-decoration:none}
 a.tilbage:hover{text-decoration:underline}
+
+.crumb{font-size:13px;color:#cfe3db;margin:0 0 6px}
+.crumb a{color:#fff;text-decoration:none;font-weight:600}
+.crumb a:hover{text-decoration:underline}

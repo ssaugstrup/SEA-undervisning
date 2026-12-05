@@ -19,7 +19,7 @@ function startApp(){
   /* ---------- forside ---------- */
   function byggForside(){
     var h=$('home'); h.innerHTML='';
-    var tl=el('a','tilbage','← Alle aktiviteter'); tl.href='../../index.html'; h.appendChild(tl);
+    var tl=el('a','tilbage','← Alle forløb'); tl.href='../../index.html'; h.appendChild(tl);
     h.appendChild(el('h2','','Lineære funktioner'));
     h.appendChild(el('p','sub','Vælg en aktivitet. Du skriver dine svar i felterne og får at vide med det samme, om de er rigtige.'));
     var g=el('div','cards');
@@ -346,7 +346,8 @@ function startApp(){
   }
 
   $('homebtn').onclick=visForside;
-  $('logo').onclick=visForside;
+  $('logo').onclick=function(){ location.href='../../index.html'; };
+  $('logo').title='Til oversigten over alle forløb';
   $('nulstilKnap').onclick=nulstilDialog;
   visForside();
   window.__app={S:S,get G(){return G;},visForside:visForside,visAkt:visAkt,visFane:visFane,tjekAlle:tjekAlle,nyOpgave:nyOpgave,meldPas:meldPas,fr:fr};
