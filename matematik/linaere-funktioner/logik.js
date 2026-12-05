@@ -1,6 +1,5 @@
 /* ---- Indstillinger ---- */
-/* Koden der skal skrives for at nulstille alt fremskridt (lille knap nederst til højre). Ret den her. */
-var NULSTIL_KODE = 'SEA2026';
+/* Koden til at nulstille ligger i faelles/config.js (NULSTIL_KODE). */
 /* Skrivemåde for funktionen. Eleverne må gerne skrive y = eller f(x) =, begge dele bliver læst. */
 var FN = 'f(x)';
 
@@ -90,6 +89,7 @@ var AKTIVITETER = [
     eksempel:null},
    opgaver:[{id:'tekst', fane:'Forskrift fra tekst', titel:'Forskrift ud fra tekst (trin 6)', beskrivelse:'Find a og b i en tekst, opstil funktionen og brug den.', gen:genTekst, niveauer:true}]},
 
+  {id:'graf_jagt', titel:'Graf-jagt', kort:'Træk i punkter eller skydere i GeoGebra, så linjen bliver grafen for funktionen.', side:'graf-jagt/index.html', statNoegle:'sea_graf_jagt_v1', opgaver:[]},
   {id:'blandet', titel:'Blandet prøveoplæg', kort:'Alle opgavetyper i ét oplæg.', kommerSnart:true, opgaver:[]}
 ];
 
@@ -314,32 +314,36 @@ function dForskrift(l,niv,a,b,tekst){
     function(s){return tjekForskrift(s,a,b,!!tekst);},[forskriftTekst(a,b)]);
 }
 function dFk(l,niv,a,b,k,pre){
-  return del(l,(pre||'Beregn ')+fx(k)+'.',[felt(fx(k)+' =')],
+  var d_=del(l,(pre||'Beregn ')+fx(k)+'.',[felt(fx(k)+' =')],
     H(niv,'Sæt x = '+fmt(k)+' ind på x’s plads i forskriften: gang a med '+fmt(k)+', og læg b til (eller træk b fra, hvis b er negativ).','Sæt x = '+fmt(k)+' ind i forskriften og regn ud.','Brug forskriften.'),
     function(s){return tjekBeregn(s,rund(a*k+b),'Sæt x = '+fmt(k)+' ind i forskriften '+FN+' = ax + b, gang a med '+fmt(k)+', og læg b til.');},[fm(a*k+b)]);
+  d_.regn=true; return d_;
 }
 function dXfor(l,niv,a,b,k){
   var P=rund(a*k+b);
-  return del(l,'For hvilken x er '+FN+' = '+fmt(P)+'?',[felt('x =')],
+  var d_=del(l,'For hvilken x er '+FN+' = '+fmt(P)+'?',[felt('x =')],
     H(niv,'Løs ligningen a · x + b = '+fmt(P)+' med dine tal: træk først b fra på begge sider, og del derefter med a.','Løs ligningen ax + b = '+fmt(P)+'.','Sæt forskriften lig med '+fmt(P)+' og isolér x.'),
     function(s){return tjekBeregn(s,k,'Løs ligningen a · x + b = '+fmt(P)+': træk b fra på begge sider, og del derefter med a.');},[fm(k)]);
+  d_.regn=true; return d_;
 }
 function dNul(l,niv,a,b){
-  return del(l,'Hvor skærer grafen x-aksen? Skriv x-værdien (decimaltal med højst 2 decimaler, eller brøk).',[felt('x =')],
+  var d_=del(l,'Hvor skærer grafen x-aksen? Skriv x-værdien (decimaltal med højst 2 decimaler, eller brøk).',[felt('x =')],
     H(niv,'Grafen skærer x-aksen, når '+FN+' = 0. Løs ligningen a · x + b = 0, så x = −b / a.','Grafen skærer x-aksen, når '+FN+' = 0. Løs ax + b = 0.','Hvad er '+FN+', når grafen rører x-aksen?'),
     function(s){return tjekBeregn(s,-b/a,'Grafen skærer x-aksen, når '+FN+' = 0. Løs a · x + b = 0, så x = −b / a.',0.006);},[fm(Math.round(-b/a*1000)/1000)]);
+  d_.regn=true; return d_;
 }
 function punktOpg(a,b,even,rng){
   var pk=heltalIv(-6,10,even,rng), pon=rnd01(rng)<0.5, off=vaelg([-2,-1,1,2],rng);
   return {x:pk,y:rund(a*pk+b+(pon?0:off)),on:pon};
 }
 function dPunkt(l,niv,a,b,p){
-  return del(l,'Ligger punktet ('+p.x+', '+fmt(p.y)+') på grafen?',[felt('Svar:','','valg',['ja','nej'])],
+  var d_=del(l,'Ligger punktet ('+p.x+', '+fmt(p.y)+') på grafen?',[felt('Svar:','','valg',['ja','nej'])],
     H(niv,'Sæt x = '+p.x+' ind i forskriften. Er resultatet lig med punktets y-værdi ('+fmt(p.y)+'), ligger punktet på grafen.','Sæt x = '+p.x+' ind i forskriften og sammenlign med punktets y-værdi.','Hvad kræves, for at et punkt ligger på grafen?'),
     function(s){
       var fv=rund(a*p.x+b);
       return tjekJaNej(s,p.on,p.on?(fx(p.x)+' = '+fmt(fv)+', og det er punktets y-værdi, så det ligger på grafen.'):(fx(p.x)+' = '+fmt(fv)+', men punktets y-værdi er '+fmt(p.y)+', så det ligger ikke på grafen.'),'Sæt x = '+p.x+' ind i forskriften og sammenlign med punktets y-værdi.');
     },[p.on?'ja':'nej']);
+  d_.regn=true; return d_;
 }
 
 /* ---- Grafer ---- */
@@ -386,6 +390,7 @@ function genAflaesAB(niveau,rng){
         del('d','Hvor meget ændrer '+FN+' sig, når x vokser med '+n+'?',[felt('Ændring =')],'Hvad fortæller a om en ændring på 1?',
           function(s){return tjekBeregn(s,rund(a*n),'a fortæller, hvor meget '+FN+' ændrer sig, når x vokser med 1. Hvad sker der så, når x vokser med '+n+'?');},[fm(a*n)])
       ];
+      dele[3].regn=true;
     }
     return {akt:'afl_ab',niveau:niveau,a:a,b:b,graf:{a:a,b:b,punkter:[],hjaelp:niveau===1},
       intro:'Grafen herunder viser en lineær funktion med forskriften '+FN+' = ax + b.',dele:dele};
@@ -455,6 +460,7 @@ function opbygSkrivFS(niveau,a,b,A,B,rng){
       },[fm(b)]),
       dForskrift('d',1,a,b,false)
     ];
+    dele[1].regn=true; dele[2].regn=true;
   } else if(niveau===2){
     var k=heltalIv(6,12,even,rng);
     dele=[
@@ -463,9 +469,11 @@ function opbygSkrivFS(niveau,a,b,A,B,rng){
       dForskrift('c',2,a,b,false),
       dFk('d',2,a,b,k,'Beregn ')
     ];
+    dele[1].regn=true;
   } else {
     var k3=heltalIv(8,14,even,rng), k4=heltalIv(6,14,even,rng), p=punktOpg(a,b,even,rng);
     dele=[dForskrift('a',3,a,b,false), dFk('b',3,a,b,k3,'Beregn '), dXfor('c',3,a,b,k4), dPunkt('d',3,a,b,p)];
+    dele[0].regn=true;
   }
   return {akt:'skriv_fs',niveau:niveau,a:a,b:b,A:A,B:B,
     graf:{a:a,b:b,punkter:[{navn:'A',x:A.x,y:A.y},{navn:'B',x:B.x,y:B.y}],hjaelp:niveau===1},
@@ -497,15 +505,17 @@ function genTekst(niveau,rng){
 }
 function tVaerdi(l,niv,t,a,b,k){
   var y=rund(a*k+b);
-  return del(l,t.dV(k),[felt(fx(k)+' =',t.yenhed)],
+  var d_=del(l,t.dV(k),[felt(fx(k)+' =',t.yenhed)],
     H(niv,'Sæt x = '+k+' ind i din forskrift: gang a med '+k+', og læg b til.','Sæt x = '+k+' ind i din forskrift og regn ud.','Brug forskriften.'),
     function(s){return tjekBeregn(s,y,'Sæt x = '+k+' ind i forskriften '+FN+' = ax + b, og regn ud.');},[fm(y)]);
+  d_.regn=true; return d_;
 }
 function tOmvendt(l,niv,t,a,b,k){
   var y=rund(a*k+b);
-  return del(l,t.dO(y),[felt('x =',t.xenhed)],
+  var d_=del(l,t.dO(y),[felt('x =',t.xenhed)],
     H(niv,'Løs ligningen a · x + b = '+fmt(y)+' med dine værdier for a og b: træk b fra på begge sider, og del med a.','Løs ligningen ax + b = '+fmt(y)+'.','Sæt forskriften lig med '+fmt(y)+' og isolér x.'),
     function(s){return tjekBeregn(s,k,'Sæt '+FN+' = '+fmt(y)+' ind i din forskrift og løs ligningen: træk b fra på begge sider, og del med a.');},[fm(k)]);
+  d_.regn=true; return d_;
 }
 function opbygTekst(niveau,t,a,aAbs,b,k,k2,omvendt,rng){
   var dele;

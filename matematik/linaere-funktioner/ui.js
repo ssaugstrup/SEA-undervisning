@@ -28,6 +28,13 @@ function startApp(){
       k.appendChild(el('h3','',a.titel)); k.appendChild(el('p','',a.kort));
       if(a.kommerSnart){ k.disabled=true; k.appendChild(el('span','soon','Kommer snart')); }
       else {
+        if(a.side){
+          var gs=null; try{ gs=(JSON.parse(localStorage.getItem(a.statNoegle)||'null')||{}).stat; }catch(e){}
+          k.appendChild(el('p','fr',gs&&gs.total?('Rigtige første forsøg: '+gs.ret+' af '+gs.total):'Ikke startet'));
+          k.appendChild(el('span','go','Start →'));
+          k.onclick=function(){ location.href=a.side; };
+          g.appendChild(k); return;
+        }
         var f=fr(a.id);
         k.appendChild(el('p','fr',f.total?('Rigtige første forsøg: '+f.ret+' af '+f.total+' · Længste stribe: '+f.bedste+' · Sprunget over: '+f.sprunget):'Ikke startet'));
         k.appendChild(el('span','go','Start →'));
@@ -206,7 +213,7 @@ function startApp(){
       var hk=el('button','mini',hintKoster()?'Hint (koster)':'Hint'); hk.type='button'; if(hintKoster()) hk.title='Hvis du åbner hintet, før du tjekker, tæller delopgaven ikke som rigtig første forsøg'; hd.appendChild(hk);
       var pk=el('button','mini','Pas'); pk.type='button'; pk.title='Meld pas på denne delopgave'; hd.appendChild(pk);
       var kn=null;
-      if(d.felter.some(function(f){ return f.type!=='valg'; })){ kn=el('button','mini',s.kladdeOpen?'Skjul kladde':'Regn her'); kn.type='button'; kn.title='Åbn en kladde til mellemregninger'; hd.appendChild(kn); }
+      if(d.regn){ kn=el('button','mini',s.kladdeOpen?'Skjul kladde':'Regn her'); kn.type='button'; kn.title='Åbn en kladde til mellemregninger'; hd.appendChild(kn); }
       rk.appendChild(hd);
       var fl=el('div','felter'), u={inputs:[],hintKnap:hk,pasKnap:pk};
       d.felter.forEach(function(f,j){

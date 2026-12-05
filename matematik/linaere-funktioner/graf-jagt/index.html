@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9./10. klasse Matematik – Graf-jagt</title>
+<link rel="stylesheet" href="graf-jagt.css">
+</head>
+<body>
+
+<header>
+  <img class="logo" alt="Sportsefterskolen Aabybro" src="../../../faelles/logo.png">
+  <a class="tilbage" href="../index.html">← Til forsiden</a>
+  <h1>Graf-jagt</h1>
+  <span class="sub">9./10. klasse Matematik · Lineære funktioner</span>
+  <div id="tabs"><button class="tab active" id="tabTeori" type="button">Teori</button><button class="tab" id="tabOpg" type="button">Opgave</button></div>
+  <span class="stat">Rigtige første forsøg: <b id="sRet">0</b> af <b id="sTotal">0</b></span>
+</header>
+
+<main class="teoriside" id="teoriView">
+  <div class="teorigrid">
+    <div class="card teori" id="teoriTekst"></div>
+    <div class="card" id="teoriGrafKort"><div id="teoriGraf"></div><p class="note" id="teoriGrafTekst"></p></div>
+  </div>
+</main>
+
+<main class="layout" id="opgView" hidden>
+  <div class="left">
+    <div class="card">
+      <h2>Niveau</h2>
+      <div class="opts" id="niveauer"></div>
+      <p class="note" id="niveauTekst"></p>
+    </div>
+
+    <p class="intro" id="intro"></p>
+    <div class="forskrift" id="forskrift"></div>
+
+    <div class="skydere" id="skydere" hidden>
+      <div class="skyder"><label for="sA">a</label><input type="range" id="sA" min="-5" max="5" step="1" value="0"><b id="vA">0</b></div>
+      <div class="skyder"><label for="sB">b</label><input type="range" id="sB" min="-8" max="8" step="1" value="0"><b id="vB">0</b></div>
+    </div>
+    <div class="live" id="live" hidden></div>
+
+    <div class="toolbar">
+      <button class="btn primary" id="tjekKnap" type="button">Tjek min graf</button>
+      <button class="btn" id="hintKnap" type="button">Hint</button>
+      <button class="btn" id="nulKnap" type="button">Sæt punkterne tilbage</button>
+      <button class="btn" id="nyKnap" type="button">Ny opgave</button>
+    </div>
+    <div class="hint" id="hint" hidden></div>
+    <div class="fb" id="fb" hidden></div>
+  </div>
+
+  <div class="right">
+    <div id="ggbWrap"><div id="ggb"></div><div id="ggbMsg">Henter GeoGebra …</div></div>
+  </div>
+</main>
+
+<button id="nulstilKnap" type="button" title="Nulstil denne aktivitet (kræver kode)">Nulstil</button>
+<div id="modal" hidden></div>
+
+<script src="../../../faelles/config.js"></script>
+<script src="https://www.geogebra.org/apps/deployggb.js"></script>
+<script src="logik.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
