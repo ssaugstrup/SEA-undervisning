@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brainbreaks – Dagens tal</title>
+<link rel="stylesheet" href="dagens-tal.css">
+</head>
+<body>
+
+<header>
+  <a href="../../../index.html" title="Til forsiden"><img class="logo" alt="Sportsefterskolen Aabybro" src="../../../faelles/logo.png"></a>
+  <a class="tilbage" href="../index.html">← Brainbreaks</a>
+  <h1>Dagens tal</h1>
+  <span class="sub">9./10. klasse Matematik</span>
+  <div id="tabs"></div>
+  <button class="tab" id="histKnap" type="button">Historik</button>
+  <span class="stat">Løste dage: <b id="sDage">0</b> · Række: <b id="sRaekke">0</b></span>
+</header>
+
+<div class="layout">
+  <main class="spil">
+    <section class="card maal">
+      <div><div class="lbl">Mål</div><div class="tal" id="maal">0</div></div>
+      <div class="info" id="info"></div>
+    </section>
+    <div class="kortraekke" id="kort"></div>
+    <div class="opraekke" id="ops"></div>
+    <section class="card trin"><h2>Dine regnestykker</h2><ol id="trin"></ol></section>
+    <div class="fb" id="fb"></div>
+    <div class="toolbar">
+      <button class="btn" id="fortrydKnap" type="button">Fortryd</button>
+      <button class="btn" id="nulKnap" type="button">Nulstil</button>
+      <button class="btn primary" id="afleverKnap" type="button">Aflever</button>
+      <span class="regel">Brug hvert kort højst én gang. Mellemregninger skal være positive hele tal, og division skal gå op.</span>
+    </div>
+  </main>
+
+  <aside class="hist" id="hist">
+    <h2>Historik</h2>
+    <div class="liste" id="liste"></div>
+    <p class="forklaring">Grøn: løst. Gul: prøvet. Grå: ikke prøvet. Tryk på en dag for at se opgaven igen.</p>
+    <div class="toolbar"><button class="btn" id="kopierKnap" type="button">Kopiér historik</button><button class="btn" id="indsaetKnap" type="button">Indsæt historik</button></div>
+    <p class="forklaring">Historikken ligger kun i denne browser. Kopiér den for at sende den eller flytte den til en anden enhed.</p>
+  </aside>
+</div>
+
+<button id="nulstilKnap" type="button" title="Nulstil historikken (kræver kode)">Nulstil</button>
+<div id="modal" hidden></div>
+
+<script src="../../../faelles/config.js"></script>
+<script src="logik.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
