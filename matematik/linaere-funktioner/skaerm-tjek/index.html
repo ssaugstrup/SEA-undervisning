@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9./10. klasse Matematik – Skærmbillede-tjek</title>
+<link rel="stylesheet" href="skaerm-tjek.css">
+</head>
+<body>
+
+<header>
+  <img class="logo" alt="Sportsefterskolen Aabybro" src="../../../faelles/logo.png">
+  <a class="tilbage" href="../index.html">← Til forsiden</a>
+  <h1>Skærmbillede-tjek</h1>
+  <span class="sub">9./10. klasse Matematik · Lineære funktioner</span>
+  <div id="tabs">
+    <button class="tab active" id="tabTeori" type="button">Teori</button>
+    <button class="tab" id="tabFind" type="button">Find fejlene</button>
+    <button class="tab" id="tabEgen" type="button">Mit skærmbillede</button>
+  </div>
+  <span class="stat">Find fejlene: <b id="sRet">0</b> af <b id="sTotal">0</b> · Egne billeder tjekket: <b id="sEgne">0</b></span>
+</header>
+
+<main class="teoriside" id="teoriView">
+  <div class="teorigrid">
+    <div class="card teori" id="teoriTekst"></div>
+    <div>
+      <div class="card"><h2>Fint billede</h2><div id="teoriGod"></div><p class="note">Kun grafikvinduet, tal og navne på akserne, grafen har forskrift, og skæringen er markeret.</p></div>
+      <div class="card" style="margin-top:12px"><h2>Billede med fejl</h2><div id="teoriDarlig"></div><p class="note">Her mangler tal og navne på akserne, punktet er ikke markeret, og hele GeoGebra-vinduet er med.</p></div>
+    </div>
+  </div>
+</main>
+
+<main class="layout" id="findView" hidden>
+  <div class="left">
+    <div class="card">
+      <h2>Prøvemodus</h2>
+      <div class="opts" id="prove"></div>
+      <p class="note" id="proveTekst"></p>
+    </div>
+    <div class="fremdrift" id="fremdrift"></div>
+    <p class="intro" id="opgTekst"></p>
+    <div class="card">
+      <h2>Hvilke fejl og mangler har billedet?</h2>
+      <div class="fejlliste" id="fejlliste"></div>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary" id="tjekKnap" type="button">Tjek</button>
+      <button class="btn" id="hintKnap" type="button">Hint (koster)</button>
+      <button class="btn" id="nyKnap" type="button">Næste billede</button>
+    </div>
+    <div class="hint" id="hint" hidden></div>
+    <div class="fb" id="fb" hidden></div>
+  </div>
+  <div class="right"><div class="billedramme" id="mockRamme"></div></div>
+</main>
+
+<main class="layout" id="egenView" hidden>
+  <div class="left">
+    <div class="card">
+      <h2>Vælg opgave</h2>
+      <div class="opts opgvalg" id="opgvalg"></div>
+      <p class="opgtekst" id="egenOpg" style="margin-top:8px"></p>
+    </div>
+    <div class="card" id="listeKort">
+      <h2>Tjek dit billede</h2>
+      <p class="note" style="margin:0 0 4px">Sæt dit skærmbillede ind til højre. Svar så Ja eller Nej til hvert krav.</p>
+      <div id="egenListe"></div>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary" id="vurdKnap" type="button" disabled>Lav vurdering</button>
+      <button class="btn" id="fjernKnap" type="button">Nyt billede</button>
+    </div>
+    <div class="card vurd" id="vurdering" hidden></div>
+  </div>
+  <div class="right" id="egenHoejre"></div>
+</main>
+
+<button id="nulstilKnap" type="button" title="Nulstil denne aktivitet (kræver kode)">Nulstil</button>
+<div id="modal" hidden></div>
+
+<script src="../../../faelles/config.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

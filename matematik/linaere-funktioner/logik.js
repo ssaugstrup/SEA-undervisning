@@ -90,6 +90,7 @@ var AKTIVITETER = [
    opgaver:[{id:'tekst', fane:'Forskrift fra tekst', titel:'Forskrift ud fra tekst (trin 6)', beskrivelse:'Find a og b i en tekst, opstil funktionen og brug den.', gen:genTekst, niveauer:true}]},
 
   {id:'graf_jagt', titel:'Graf-jagt', kort:'Træk i punkter eller skydere i GeoGebra, så linjen bliver grafen for funktionen.', side:'graf-jagt/index.html', statNoegle:'sea_graf_jagt_v1', opgaver:[]},
+  {id:'skaerm_tjek', titel:'Skærmbillede-tjek', kort:'Hvilke fejl og mangler har et GeoGebra-skærmbillede, når det skal sættes ind i en opgave? Find fejlene, og tjek bagefter dit eget billede.', side:'skaerm-tjek/index.html', statNoegle:'sea_skaerm_v1', opgaver:[]},
   {id:'blandet', titel:'Blandet prøveoplæg', kort:'Alle opgavetyper i ét oplæg.', kommerSnart:true, opgaver:[]}
 ];
 

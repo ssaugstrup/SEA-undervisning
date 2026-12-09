@@ -1,10 +1,10 @@
 (function(){
   var NOEGLE='sea_graf_jagt_v1';
-  var G={niveau:1,stat:nyStat()};
-  try{ var l=JSON.parse(localStorage.getItem(NOEGLE)||'null'); if(l&&l.stat){ G.stat=l.stat; G.niveau=l.niveau||1; } }catch(e){}
+  var G={niveau:1,een:false,stat:nyStat()};
+  try{ var l=JSON.parse(localStorage.getItem(NOEGLE)||'null'); if(l&&l.stat){ G.stat=l.stat; G.niveau=l.niveau||1; G.een=!!l.een; } }catch(e){}
   function gem(){ try{ localStorage.setItem(NOEGLE,JSON.stringify(G)); }catch(e){} }
   var $=function(id){ return document.getElementById(id); };
-  var S={synlig:false,startet:false,opg:null,api:null,klar:false,tjekket:false,sa:0,sb:0,liveTekst:'',W:0,H:0};
+  var S={synlig:false,startet:false,opg:null,api:null,klar:false,tjekket:false,laast:false,hintBrugt:false,sa:0,sb:0,liveTekst:'',W:0,H:0};
   var vis=function(f){ try{ f(); }catch(e){} };
 
   function visStat(){ $('sRet').textContent=G.stat.ret; $('sTotal').textContent=G.stat.total; }
@@ -16,7 +16,15 @@
       r.appendChild(b);
     });
     $('niveauTekst').textContent=NIVEAUER[G.niveau-1].tekst;
+    var p=$('prove'); p.innerHTML='';
+    var eb=document.createElement('button'); eb.type='button'; eb.className='opt'+(G.een?' on':''); eb.textContent='Kun ét forsøg';
+    eb.onclick=function(){ G.een=!G.een; gem(); byggNiveauer(); ny(); };
+    p.appendChild(eb);
+    $('proveTekst').textContent=G.een?'Du kan kun tjekke én gang, og så låses grafen. Du får den rigtige graf at se, hvis du tager fejl.':'Slå til for at øve som til prøven: ét forsøg pr. opgave.';
   }
+  /* Hint koster på niveau 3 og i prøvemodus: åbner du hintet, før du tjekker, tæller opgaven ikke som rigtig første forsøg */
+  function koster(){ return G.een||G.niveau===3; }
+  function opdHintKnap(){ $('hintKnap').textContent=koster()?'Hint (koster)':'Hint'; $('hintKnap').title=koster()?'Hvis du åbner hintet, før du tjekker, tæller opgaven ikke som rigtig første forsøg':''; }
   function visFb(ok,tekst){ var f=$('fb'); f.hidden=false; f.className='fb '+(ok?'ok':'fejl'); f.textContent=(ok?'✓ ':'✗ ')+tekst; }
 
   /* ---- Udseende og akser i GeoGebra ---- */
@@ -143,7 +151,8 @@
 
   /* ---- Opgave ---- */
   function ny(){
-    S.opg=nyOpgave(G.niveau); S.tjekket=false; S.liveTekst='';
+    S.opg=nyOpgave(G.niveau); S.tjekket=false; S.laast=false; S.hintBrugt=false; S.liveTekst='';
+    $('sA').disabled=false; $('sB').disabled=false; $('hintKnap').disabled=false; $('nulKnap').disabled=false; opdHintKnap();
     $('intro').textContent=introTekst(S.opg);
     $('forskrift').textContent=forskriftTekst(S.opg.a,S.opg.b);
     $('hint').hidden=true; $('fb').hidden=true; $('tjekKnap').disabled=false;
@@ -161,15 +170,35 @@
       if(erUbevaeget(o,p.A,p.B)){ visFb(false,'Du har ikke flyttet '+(o.mode==='laast'?'punkt B':'punkterne')+' endnu. Træk i '+(o.mode==='laast'?'B':'A og B')+', så linjen bliver grafen, og tryk så på Tjek.'); return; }
       r=bedoem(o,p.A,p.B);
     }
-    if(!S.tjekket){ S.tjekket=true; G.stat.total++; if(r.ok) G.stat.ret++; gem(); visStat(); }
-    visFb(r.ok,r.besked);
+    var hintTael=S.hintBrugt&&koster();
+    if(!S.tjekket){ S.tjekket=true; G.stat.total++; if(r.ok&&!hintTael) G.stat.ret++; gem(); visStat(); }
+    var txt=r.besked;
+    if(r.ok&&hintTael) txt+=' Du brugte et hint, så den tæller ikke som rigtig første forsøg.';
+    if(G.een){
+      S.laast=true;
+      if(!r.ok){
+        txt+=' Rigtigt svar: '+forskriftTekst(o.a,o.b)+'.';
+        if(S.klar){
+          vis(function(){ S.api.evalCommand('fasit=Line((0,'+o.b+'),(1,'+(o.a+o.b)+'))'); });
+          vis(function(){ S.api.setColor('fasit',90,107,106); });
+          vis(function(){ S.api.setLineThickness('fasit',4); });
+          vis(function(){ S.api.setLineStyle('fasit',1); });
+          vis(function(){ S.api.setLabelVisible('fasit',false); });
+          txt+=' Den stiplede grå linje viser den rigtige graf.';
+        }
+      }
+      $('tjekKnap').disabled=true; $('hintKnap').disabled=true; $('nulKnap').disabled=true;
+      $('sA').disabled=true; $('sB').disabled=true;
+      if(o.mode!=='skyder') ['A','B'].forEach(function(n){ vis(function(){ S.api.setFixed(n,true,false); }); });
+    }
+    visFb(r.ok,txt);
     if(r.ok) $('tjekKnap').disabled=true;
   }
 
   $('tjekKnap').onclick=tjek;
   $('nyKnap').onclick=ny;
-  $('nulKnap').onclick=function(){ opsaet(); $('fb').hidden=true; };
-  $('hintKnap').onclick=function(){ var h=$('hint'); h.hidden=!h.hidden; if(!h.hidden) h.textContent=hintTekst(S.opg); };
+  $('nulKnap').onclick=function(){ if(S.laast) return; opsaet(); $('fb').hidden=true; };
+  $('hintKnap').onclick=function(){ if(S.laast) return; var h=$('hint'); h.hidden=!h.hidden; if(!h.hidden){ h.textContent=hintTekst(S.opg)+(koster()&&!S.tjekket?' (Hint brugt: opgaven tæller ikke som rigtig første forsøg.)':''); S.hintBrugt=true; } };
 
   /* ---- Teori ---- */
   var TEORI=[
@@ -188,7 +217,8 @@
       'Niveau 1: Brug skyderne til a og b, eller træk i punkt B, mens A er låst i (0, b).',
       'Niveau 2 og 3: Træk i begge punkter, så linjen går gennem de to punkter, du har fundet.',
       'Punkterne snapper til nettet. Sæt dem i skæringspunkter, og husk at x står først i et punkt.',
-      'Sidder du fast, så brug knappen Hint.']},
+      'Sidder du fast, så brug knappen Hint. På niveau 3 og i prøvemodus koster et hint: Åbner du det, før du tjekker, tæller opgaven ikke som rigtig første forsøg.',
+      'Prøvemodus "Kun ét forsøg" træner prøven: Du kan kun tjekke én gang, og så låses grafen.']},
     {h:'Tjek selv bagefter',p:[
       'Sæt et punkts x ind i forskriften. Giver det punktets y? Fx (1, 3): f(1) = 2 · 1 + 1 = 3.',
       'Går linjen op mod højre, er a positiv. Går den ned mod højre, er a negativ.',
@@ -253,7 +283,7 @@
     var an=el('button','btn','Annuller'); an.type='button';
     var go=function(){
       if(inp.value===NULSTIL_KODE){
-        G.stat=nyStat(); G.niveau=1; gem(); m.hidden=true; visStat(); byggNiveauer(); ny();
+        G.stat=nyStat(); G.niveau=1; G.een=false; gem(); m.hidden=true; visStat(); byggNiveauer(); ny();
       } else { fb.textContent='Forkert kode.'; inp.value=''; inp.focus(); }
     };
     ok.onclick=go; an.onclick=function(){ m.hidden=true; };
