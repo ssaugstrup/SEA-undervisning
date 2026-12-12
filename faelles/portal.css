@@ -1,0 +1,86 @@
+/* Portaldesign: forside og forløbssider (fra designet "SEA undervisningsportal") */
+:root{--bg:#eaf6f1;--ink:#1d272d;--muted:#4a5b59;--line:#cfe3db;--accent:#34ae89;--accent-dark:#1d6f56;--dark:#1d272d;--pale:#e4f6ef}
+*{box-sizing:border-box}
+.hero h1,.sidehoved h1{overflow-wrap:anywhere;max-width:100%}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Barlow',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent-dark)}a:hover{color:var(--ink)}
+.disp{font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase}
+
+.topbar{background:#fff;border-bottom:5px solid var(--accent);padding:12px 48px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.topbar img{height:68px;width:auto;display:block}
+.topbar .fyld{flex:1 1 200px}
+.topbar p{margin:0;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:.3px}
+
+.hero{background:var(--dark);color:#fff;padding:80px 48px 96px}
+.hero .ind{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.hero .tekst{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero .over{margin:0;font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.hero h1{margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(64px,13vw + 14px,112px);line-height:.92;text-transform:uppercase;letter-spacing:1px}
+.hero h1 span,.sidehoved h1 span{color:var(--accent)}
+.hero .lead{margin:0;font-size:21px;line-height:1.5;color:var(--line);max-width:560px}
+.hero .billede{flex:1 1 360px;min-width:0;display:flex;justify-content:center}
+.hero .billede svg{width:100%;max-width:480px;height:auto;display:block}
+.knap{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:var(--accent);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;border-radius:12px;transition:background .15s;align-self:flex-start;margin-top:8px}
+.knap:hover{background:#4cc4a0;color:var(--ink)}
+.knap:focus-visible,.kort:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.sidehoved{background:var(--dark);color:#fff;padding:40px 48px 48px}
+.sidehoved .ind{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.crumb{font-size:16px;color:var(--line)}
+.crumb a{color:#fff;font-weight:600;text-decoration:none}.crumb a:hover{text-decoration:underline;color:#fff}
+.sidehoved h1{margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(52px,10vw + 12px,80px);line-height:.95;text-transform:uppercase;letter-spacing:1px}
+
+.sektion{padding:80px 48px 96px;flex:1}
+.sektion.lav{padding-top:72px}
+.sektion .ind{max-width:1200px;margin:0 auto}
+.sektion h2{margin:0 0 10px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(40px,6vw,52px);text-transform:uppercase;letter-spacing:.5px}
+.sektion .intro{margin:0 0 40px;font-size:20px;line-height:1.5;color:var(--muted);max-width:720px}
+.gitter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+
+.kort{display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+.kort:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(29,39,45,.16);border-color:var(--accent);color:var(--ink)}
+.kort .billede{background:var(--dark);height:210px}
+.kort .billede svg{width:100%;height:100%;display:block}
+.kort .krop{padding:28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mærke{align-self:flex-start;background:var(--pale);color:var(--accent-dark);font-size:14px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.kort h3{margin:6px 0 0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:34px;text-transform:uppercase;letter-spacing:.4px}
+.kort p{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.kort .go{margin-top:auto;padding-top:14px;font-size:18px;font-weight:700;color:var(--accent-dark)}
+
+/* bred kort (Brainbreaks) */
+.kort.bred{flex-direction:row;flex-wrap:wrap;max-width:900px}
+.kort.bred .billede{flex:1 1 320px;min-height:240px;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
+.kort.bred .krop{flex:1 1 320px;padding:32px}
+.kort.bred h3{font-size:38px}
+.taloeg{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.taloeg span{background:#fff;color:var(--ink);font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:34px;min-width:58px;height:70px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px}
+.maal{background:var(--accent);color:var(--ink);font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:28px;letter-spacing:1px;padding:4px 22px;border-radius:999px}
+
+.fod{background:var(--dark);color:var(--line);padding:28px 48px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:16px;border-top:5px solid var(--accent)}
+.fod b{color:#fff}
+
+@media(max-width:700px){
+  .topbar{padding:12px 24px;gap:14px;flex-wrap:nowrap}
+  .topbar img{height:52px}
+  .topbar .fyld{display:none}
+  .topbar p{font-size:14px;line-height:1.3}
+  .hero{padding:40px 24px 48px}
+  .hero .ind{gap:28px}
+  .hero .tekst{gap:16px}
+  .hero .over{font-size:14px}
+  .hero .lead{font-size:18px}
+  .hero .billede{display:none}
+  .sidehoved{padding:32px 24px 36px}
+  .sektion,.sektion.lav{padding:48px 24px 56px}
+  .sektion .intro{font-size:17px;margin-bottom:24px}
+  .gitter{gap:20px}
+  .kort{border-radius:20px}
+  .kort .billede{height:150px}
+  .kort .krop{padding:22px;gap:8px}
+  .mærke{font-size:13px;padding:4px 11px}
+  .kort h3{font-size:30px}
+  .kort p{font-size:17px}
+  .kort.bred .krop{padding:22px}
+  .fod{padding:24px;flex-direction:column;gap:6px;font-size:15px}
+}

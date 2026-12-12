@@ -19,33 +19,42 @@ function startApp(){
   /* ---------- forside ---------- */
   function byggForside(){
     var h=$('home'); h.innerHTML='';
-    var tl=el('a','tilbage','← Alle forløb'); tl.href='../../index.html'; h.appendChild(tl);
-    h.appendChild(el('h2','','Lineære funktioner'));
-    h.appendChild(el('p','sub','Vælg en aktivitet. Du skriver dine svar i felterne og får at vide med det samme, om de er rigtige.'));
+    h.appendChild(el('h2','','Vælg en aktivitet'));
+    h.appendChild(el('p','sub','Du skriver dine svar i felterne og får at vide med det samme, om de er rigtige.'));
     var g=el('div','cards');
-    AKTIVITETER.forEach(function(a){
-      var k=el('button','hcard'); k.type='button';
+    AKTIVITETER.forEach(function(a,ix){
+      var k0=el('button','hcard'); k0.type='button';
+      var bill=el('div','bill'); bill.innerHTML=kortBillede(ix); k0.appendChild(bill);
+      var k=el('div','krop'); k0.appendChild(k);
       k.appendChild(el('h3','',a.titel)); k.appendChild(el('p','',a.kort));
-      if(a.kommerSnart){ k.disabled=true; k.appendChild(el('span','soon','Kommer snart')); }
+      if(a.kommerSnart){ k0.disabled=true; k.appendChild(el('span','soon','Kommer snart')); }
       else {
         if(a.side){
           var gs=null; try{ gs=(JSON.parse(localStorage.getItem(a.statNoegle)||'null')||{}).stat; }catch(e){}
           k.appendChild(el('p','fr',gs&&gs.total?('Rigtige første forsøg: '+gs.ret+' af '+gs.total):'Ikke startet'));
           k.appendChild(el('span','go','Start →'));
-          k.onclick=function(){ location.href=a.side; };
-          g.appendChild(k); return;
+          k0.onclick=function(){ location.href=a.side; };
+          g.appendChild(k0); return;
         }
         var f=fr(a.id);
         k.appendChild(el('p','fr',f.total?('Rigtige første forsøg: '+f.ret+' af '+f.total+' · Længste stribe: '+f.bedste+' · Sprunget over: '+f.sprunget):'Ikke startet'));
         k.appendChild(el('span','go','Start →'));
-        k.onclick=function(){ visAkt(a.id); };
+        k0.onclick=function(){ visAkt(a.id); };
       }
-      g.appendChild(k);
+      g.appendChild(k0);
     });
     h.appendChild(g);
   }
+  /* Lille illustration på kortene: koordinatsystem med en linje, hver aktivitet med sin hældning */
+  function kortBillede(i){
+    var y1=[175,150,185,120,160,190,140][i%7], y2=[40,60,25,90,30,55,80][i%7], px=[0.35,0.55,0.45,0.6,0.4,0.5,0.65][i%7];
+    var py=y1+(y2-y1)*px;
+    var g=''; for(var x=80;x<520;x+=80) g+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="210"/>'; for(var y=50;y<210;y+=60) g+='<line x1="0" y1="'+y+'" x2="520" y2="'+y+'"/>';
+    return '<svg viewBox="0 0 520 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#33434b" stroke-width="1">'+g+'</g><line x1="0" y1="'+y1+'" x2="520" y2="'+y2+'" stroke="#34ae89" stroke-width="6" stroke-linecap="round"/><circle cx="'+(520*px)+'" cy="'+py+'" r="10" fill="#fff" stroke="#34ae89" stroke-width="4"/></svg>';
+  }
   function visForside(){
     S.akt=null; $('nulstilKnap').hidden=true;
+    $('titel').innerHTML='Lineære <span>funktioner</span>'; $('sidehoved').className='sidehoved';
     $('home').hidden=false; $('app').hidden=true; $('tabs').hidden=true; $('homebtn').hidden=true;
     document.title='9./10. klasse Matematik – Lineære funktioner';
     byggForside(); window.scrollTo(0,0);
@@ -55,6 +64,7 @@ function startApp(){
   function visAkt(id,opgId){
     S.akt=id; $('nulstilKnap').hidden=false;
     $('home').hidden=true; $('app').hidden=false; $('tabs').hidden=false; $('homebtn').hidden=false;
+    $('titel').textContent=hentAkt(id).titel; $('sidehoved').className='sidehoved lille';
     visFane(opgId||'teori'); window.scrollTo(0,0);
   }
   function visFane(opgId){

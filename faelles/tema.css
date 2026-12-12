@@ -1,0 +1,32 @@
+/* Fælles tema for hele portalen (farver, skrift, knapper, oversigtskort) */
+:root{--accent-dark:#1d6f56;--pale:#e4f6ef;--muted:#4a5b59}
+body{font-family:'Barlow',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea,select{font-family:inherit}
+button.btn.primary,.btn.primary{color:var(--ink,#1d272d)}
+button.btn.primary:hover:not(:disabled),.btn.primary:hover:not(:disabled){background:#4cc4a0;border-color:#4cc4a0}
+.tab.active{color:#1d272d}
+:focus-visible{outline:3px solid #34ae89;outline-offset:2px}
+
+/* Oversigtskort (Lineære funktioner): samme udtryk som forsiden */
+.home{max-width:1296px;padding:64px 48px 90px}
+.home h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(40px,6vw,52px);text-transform:uppercase;letter-spacing:.5px;margin:0 0 10px}
+.home .sub{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 40px;max-width:720px}
+.home .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.hcard{padding:0;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.hcard:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 14px 32px rgba(29,39,45,.16)}
+.hcard .bill{background:#1d272d;height:130px;flex:none}
+.hcard .bill svg{width:100%;height:100%;display:block}
+.hcard .krop{padding:24px 26px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hcard h3{overflow-wrap:anywhere;margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;letter-spacing:.4px}
+.hcard p{font-size:17px;line-height:1.45;color:var(--muted)}
+.hcard .fr{margin-top:6px;font-size:15px}
+.hcard .go{margin-top:auto;padding-top:10px;font-size:18px;color:var(--accent-dark)}
+.hcard .soon{align-self:flex-start;margin-top:6px}
+@media(max-width:700px){.home{padding:40px 24px 56px}.home .sub{font-size:17px;margin-bottom:24px}.home .cards{gap:20px}}
+
+/* Mindre titelbånd, når en aktivitet er åben */
+.sidehoved.lille{padding:22px 48px 24px}
+.sidehoved.lille h1{font-size:clamp(34px,5vw,46px)}
+.sidehoved #tabs{margin-top:4px}
+.sidehoved .homebtn{font-size:15px;font-weight:600}
+@media(max-width:700px){.sidehoved.lille{padding:20px 24px}}

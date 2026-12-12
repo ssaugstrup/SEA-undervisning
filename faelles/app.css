@@ -1,0 +1,13 @@
+/* Kompakt topbjælke for aktiviteter, der fylder hele skærmen (Graf-jagt, Skærmbillede-tjek, Dagens tal) */
+header{background:#fff;color:#1d272d;border-bottom:4px solid #34ae89}
+header .logo{height:44px;background:none;border-radius:0;padding:0}
+header a.tilbage{color:#1d6f56;font-weight:700}
+header a.tilbage:hover{color:#1d272d}
+header h1{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.6px}
+header .sub{color:#4a5b59;font-size:14px}
+.tab{background:#e4f6ef;color:#1d6f56;font-weight:600}
+.tab:hover{background:#d3eee3}
+.tab.active{background:#34ae89;color:#1d272d;font-weight:700}
+header .stat{background:#e4f6ef;color:#1d272d}
+header .stat b{color:#1d272d}
+@media(max-height:640px){header .logo{height:36px}header h1{font-size:26px}}
