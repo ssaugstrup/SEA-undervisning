@@ -14,7 +14,7 @@ button.btn.primary:hover:not(:disabled),.btn.primary:hover:not(:disabled){backgr
 .home .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
 .hcard{padding:0;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .hcard:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 14px 32px rgba(29,39,45,.16)}
-.hcard .bill{background:#1d272d;height:130px;flex:none}
+.hcard .bill{background:#1d272d;height:165px;flex:none}
 .hcard .bill svg{width:100%;height:100%;display:block}
 .hcard .krop{padding:24px 26px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
 .hcard h3{overflow-wrap:anywhere;margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;letter-spacing:.4px}

@@ -24,7 +24,7 @@ function startApp(){
     var g=el('div','cards');
     AKTIVITETER.forEach(function(a,ix){
       var k0=el('button','hcard'); k0.type='button';
-      var bill=el('div','bill'); bill.innerHTML=kortBillede(ix); k0.appendChild(bill);
+      var bill=el('div','bill'); bill.innerHTML=(window.SEA_ILL&&SEA_ILL[a.id])||kortBillede(ix); k0.appendChild(bill);
       var k=el('div','krop'); k0.appendChild(k);
       k.appendChild(el('h3','',a.titel)); k.appendChild(el('p','',a.kort));
       if(a.kommerSnart){ k0.disabled=true; k.appendChild(el('span','soon','Kommer snart')); }
