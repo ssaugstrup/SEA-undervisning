@@ -1,7 +1,7 @@
 function startApp(){
   var NOEGLE='sea_linfkt_v2';
-  var G={stat:{},opg:{},niveau:{},een:{},statOpen:false};
-  try{ var l=JSON.parse(localStorage.getItem(NOEGLE)||'null'); if(l&&typeof l==='object'){ G.stat=l.stat||{}; G.opg=l.opg||{}; G.niveau=l.niveau||{}; G.een=l.een||{}; G.statOpen=!!l.statOpen; } }catch(e){}
+  var G={stat:{},opg:{},niveau:{},een:{},forlob:{},statOpen:false};
+  try{ var l=JSON.parse(localStorage.getItem(NOEGLE)||'null'); if(l&&typeof l==='object'){ G.stat=l.stat||{}; G.opg=l.opg||{}; G.niveau=l.niveau||{}; G.een=l.een||{}; G.forlob=l.forlob||{}; G.statOpen=!!l.statOpen; } }catch(e){}
   function gem(){ try{ localStorage.setItem(NOEGLE,JSON.stringify(G)); }catch(e){} }
   var S={akt:null,opgId:null,opg:null,ui:[],key:null,saved:null};
   var $=function(id){ return document.getElementById(id); };
@@ -112,6 +112,15 @@ function startApp(){
 
   /* ---------- opgaver (tilstand gemmes pr. aktivitet og opgave) ---------- */
   function niveauNu(){ return G.niveau[S.key]||1; }
+  /* forløb = antal afsluttede opgaver og stribe (rigtige første forsøg i træk) på det aktuelle niveau */
+  function forl(){ if(!G.forlob[S.key]) G.forlob[S.key]={antal:0,stribe:0}; return G.forlob[S.key]; }
+  function skiftNiveau(n){ afslut(); G.niveau[S.key]=n; G.forlob[S.key]={antal:0,stribe:0}; gem(); indlaesOpgave(true); }
+  function naesteAkt(){
+    var ix=-1; AKTIVITETER.forEach(function(a,i){ if(a.id===S.akt) ix=i; });
+    for(var i=ix+1;i<AKTIVITETER.length;i++) if(!AKTIVITETER[i].kommerSnart) return AKTIVITETER[i];
+    return null;
+  }
+  function gaaTil(a){ if(a.side) location.href=a.side; else visAkt(a.id); }
   function indlaesOpgave(ny){
     var o=hentOpg();
     S.key=S.akt+':'+o.id;
@@ -139,7 +148,7 @@ function startApp(){
       var r=el('div','opts');
       NIVEAUER.forEach(function(n){
         var b=el('button','opt'+(niveauNu()===n.id?' on':''),n.navn); b.type='button';
-        b.onclick=function(){ if(niveauNu()===n.id) return; afslut(); G.niveau[S.key]=n.id; gem(); indlaesOpgave(true); };
+        b.onclick=function(){ if(niveauNu()===n.id) return; skiftNiveau(n.id); };
         r.appendChild(b);
       });
       c.appendChild(r);
@@ -311,7 +320,7 @@ function startApp(){
       }
       var r=d.tjek(svar);
       s.svar=svar; s.tjekket=true;
-      if(!s.foerste){ var hintTael=hintKoster()&&s.hint; s.foerste=true; s.hintBrugt=hintTael; registrerForste(f,r.ok&&!hintTael); }
+      if(!s.foerste){ var hintTael=hintKoster()&&s.hint; s.foerste=true; s.hintBrugt=hintTael; var rf=r.ok&&!hintTael; registrerForste(f,rf); s.rf=rf; }
       if(r.ok){ s.rigtig=true; registrerLoest(f); }
       if(S.saved.een) s.laast=true;
       visFb(i,r);
@@ -331,9 +340,34 @@ function startApp(){
     var nb=el('button','btn primary','Ny opgave'); nb.type='button'; nb.onclick=nyOpgave; tb.appendChild(nb);
     if(alle && o.niveauer!==false && niveauNu()<3){
       var hb=el('button','btn','Prøv niveau '+(niveauNu()+1)); hb.type='button';
-      hb.onclick=function(){ afslut(); G.niveau[S.key]=niveauNu()+1; gem(); indlaesOpgave(true); }; tb.appendChild(hb);
+      hb.onclick=function(){ skiftNiveau(niveauNu()+1); }; tb.appendChild(hb);
     }
     s.appendChild(tb);
+    /* forslag: tæl opgaven med (kun én gang), og foreslå niveau op eller at gå videre */
+    var fl=forl();
+    if(!S.saved.talt){ S.saved.talt=true; fl.antal++; var rigt=opg.dele.filter(function(d,i){ return st(i).rf; }).length, kraev=Math.min(GOD_OPGAVE_MIN,opg.dele.length); fl.stribe=rigt>=kraev?fl.stribe+1:0; gem(); }
+    var niv=niveauNu(), kanOp=o.niveauer!==false&&niv<3&&fl.stribe>=NIVEAU_OP_STRIBE&&!S.saved.afvist;
+    var nxt=naesteAkt(), videre=fl.antal>=FORSLAG_FRA;
+    if(kanOp||videre){
+      var fb=el('div','forslag');
+      if(kanOp){
+        var r1=el('div','forslagrk');
+        r1.appendChild(el('p','','Du har klaret '+fl.stribe+' opgaver i træk med mindst '+Math.min(GOD_OPGAVE_MIN,opg.dele.length)+' af '+opg.dele.length+' delopgaver rigtige første gang. Er du klar til niveau '+(niv+1)+'?'));
+        var kb=el('div','toolbar');
+        var ja=el('button','btn primary','Ja, prøv niveau '+(niv+1)); ja.type='button'; ja.onclick=function(){ skiftNiveau(niv+1); }; kb.appendChild(ja);
+        var nej=el('button','btn','Bliv på niveau '+niv); nej.type='button'; nej.onclick=function(){ S.saved.afvist=true; gem(); r1.hidden=true; if(!videre) fb.hidden=true; }; kb.appendChild(nej);
+        r1.appendChild(kb); fb.appendChild(r1);
+      }
+      if(videre){
+        var r2=el('div','forslagrk'), stk=fl.antal>=FORSLAG_STAERKT;
+        var mal=nxt?'«'+nxt.titel+'»':'oversigten';
+        r2.appendChild(el('p','',stk?'Du har lavet '+fl.antal+' opgaver på niveau '+niv+'. Det er solidt øvet, så det er en god idé at gå videre til '+mal+'.':'Du har lavet '+fl.antal+' opgaver på niveau '+niv+'. Du kan øve flere, eller gå videre til '+mal+'.'));
+        var vb=el('button','btn'+(stk?' primary':''),nxt?'Gå videre til '+nxt.titel+' →':'Tilbage til oversigten'); vb.type='button';
+        vb.onclick=function(){ if(nxt) gaaTil(nxt); else visForside(); };
+        var kb2=el('div','toolbar'); kb2.appendChild(vb); r2.appendChild(kb2); fb.appendChild(r2);
+      }
+      s.appendChild(fb);
+    }
   }
 
   /* ---------- nulstil med kode ---------- */
@@ -352,7 +386,7 @@ function startApp(){
       if(inp.value===NULSTIL_KODE){
         var pre=S.akt+':';
         G.stat[S.akt]=nyStatistik();
-        [G.opg,G.niveau,G.een].forEach(function(o){ Object.keys(o).forEach(function(k){ if(k.indexOf(pre)===0) delete o[k]; }); });
+        [G.opg,G.niveau,G.een,G.forlob].forEach(function(o){ Object.keys(o).forEach(function(k){ if(k.indexOf(pre)===0) delete o[k]; }); });
         gem(); m.hidden=true; visFane(S.opgId);
       } else { fb.textContent='Forkert kode.'; inp.value=''; inp.focus(); }
     };

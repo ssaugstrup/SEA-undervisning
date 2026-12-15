@@ -1,6 +1,6 @@
 /* Fælles tema for hele portalen (farver, skrift, knapper, oversigtskort) */
 :root{--accent-dark:#1d6f56;--pale:#e4f6ef;--muted:#4a5b59}
-body{font-family:'Barlow',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif}
 button,input,textarea,select{font-family:inherit}
 button.btn.primary,.btn.primary{color:var(--ink,#1d272d)}
 button.btn.primary:hover:not(:disabled),.btn.primary:hover:not(:disabled){background:#4cc4a0;border-color:#4cc4a0}
@@ -9,7 +9,7 @@ button.btn.primary:hover:not(:disabled),.btn.primary:hover:not(:disabled){backgr
 
 /* Oversigtskort (Lineære funktioner): samme udtryk som forsiden */
 .home{max-width:1296px;padding:64px 48px 90px}
-.home h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(40px,6vw,52px);text-transform:uppercase;letter-spacing:.5px;margin:0 0 10px}
+.home h2{font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;font-weight:700;font-size:clamp(30px,4vw + 8px,40px);line-height:1.15;letter-spacing:.01em;margin:0 0 10px}
 .home .sub{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 40px;max-width:720px}
 .home .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
 .hcard{padding:0;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
@@ -17,7 +17,7 @@ button.btn.primary:hover:not(:disabled),.btn.primary:hover:not(:disabled){backgr
 .hcard .bill{background:#1d272d;height:165px;flex:none}
 .hcard .bill svg{width:100%;height:100%;display:block}
 .hcard .krop{padding:24px 26px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
-.hcard h3{overflow-wrap:anywhere;margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;letter-spacing:.4px}
+.hcard h3{overflow-wrap:anywhere;margin:0;font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;font-weight:700;font-size:22px;line-height:1.25;letter-spacing:.01em}
 .hcard p{font-size:17px;line-height:1.45;color:var(--muted)}
 .hcard .fr{margin-top:6px;font-size:15px}
 .hcard .go{margin-top:auto;padding-top:10px;font-size:18px;color:var(--accent-dark)}
@@ -30,3 +30,8 @@ button.btn.primary:hover:not(:disabled),.btn.primary:hover:not(:disabled){backgr
 .sidehoved #tabs{margin-top:4px}
 .sidehoved .homebtn{font-size:15px;font-weight:600}
 @media(max-width:700px){.sidehoved.lille{padding:20px 24px}}
+
+/* Nulstil-knappen ligger i bunden af siden i stedet for at flyde ovenpå indholdet */
+#nulstilKnap:not([hidden]){position:static;display:block;margin:4px 14px 12px auto}
+@media(max-width:600px){.delhd .deltekst{flex:1 1 calc(100% - 40px)}.delhd .mini:first-of-type{margin-left:36px}}
+@media(max-width:600px){.felter{gap:10px 12px}.felt input{width:88px;font-size:18px}.felt input.bred{width:100%;max-width:250px}}

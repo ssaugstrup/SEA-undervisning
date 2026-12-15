@@ -393,8 +393,8 @@ function genAflaesAB(niveau,rng){
       ];
       dele[3].regn=true;
     }
-    return {akt:'afl_ab',niveau:niveau,a:a,b:b,graf:{a:a,b:b,punkter:[],hjaelp:niveau===1},
-      intro:'Grafen herunder viser en lineær funktion med forskriften '+FN+' = ax + b.',dele:dele};
+    return {akt:'afl_ab',niveau:niveau,a:a,b:b,graf:{a:a,b:b,punkter:[],hjaelp:niveau===1,stoette:niveau===1},
+      intro:'Grafen herunder viser en lineær funktion med forskriften '+FN+' = ax + b.'+(niveau===1?' De stiplede støttestreger går 1 til højre og derefter op til grafen. Tæl, hvor mange felter den lodrette streg er, når du skal finde a.':''),dele:dele};
   }
 }
 

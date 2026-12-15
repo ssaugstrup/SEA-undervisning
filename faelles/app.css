@@ -3,7 +3,7 @@ header{background:#fff;color:#1d272d;border-bottom:4px solid #34ae89}
 header .logo{height:44px;background:none;border-radius:0;padding:0}
 header a.tilbage{color:#1d6f56;font-weight:700}
 header a.tilbage:hover{color:#1d272d}
-header h1{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.6px}
+header h1{font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;font-weight:700;font-size:24px;line-height:1.15;letter-spacing:.01em}
 header .sub{color:#4a5b59;font-size:14px}
 .tab{background:#e4f6ef;color:#1d6f56;font-weight:600}
 .tab:hover{background:#d3eee3}

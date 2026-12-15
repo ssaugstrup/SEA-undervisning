@@ -1,11 +1,11 @@
 :root{--bg:#eaf6f1;--card:#fff;--ink:#1d272d;--muted:#5a6b6a;--line:#cfe3db;--accent:#34ae89;--accent-dark:#278a6c;--dark:#1d272d;--good:#278a6c;--bad:#d6455d}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
 [hidden]{display:none!important}
 p{margin:6px 0}
 header{flex:none;background:var(--dark);color:#fff;padding:8px 18px;border-bottom:4px solid var(--accent);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header h1{margin:0;font-size:19px;letter-spacing:.2px}
+header h1{margin:0;font-size:19px;letter-spacing:.01em}
 header .sub{color:#cfe3db;font-size:13px}
 header .stat{margin-left:auto;font-size:14px;color:#e3f1ec;background:#33434b;border-radius:999px;padding:4px 12px}
 header .stat b{color:#fff}
@@ -13,7 +13,7 @@ header .stat b{color:#fff}
 .left{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px}
 .right{min-height:0;min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.card h2{margin:0 0 6px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.card h2{margin:0 0 6px;font-size:14px;color:var(--muted);letter-spacing:.01em}
 .opts{display:flex;gap:6px;flex-wrap:wrap}
 button.opt{font:inherit;font-size:14px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:5px 12px;cursor:pointer}
 button.opt:hover{border-color:var(--accent)}

@@ -1,7 +1,7 @@
 :root{--bg:#eaf6f1;--card:#fff;--ink:#1d272d;--muted:#5a6b6a;--line:#cfe3db;--accent:#34ae89;--accent-dark:#278a6c;--dark:#1d272d;--good:#278a6c;--bad:#d6455d;--amber:#e0a74a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;height:100dvh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+body{margin:0;height:100dvh;font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
 p{margin:0}
 button{font-family:inherit;color:inherit}
@@ -25,7 +25,7 @@ header .stat b{color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 
 .maal{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.maal .lbl{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.maal .lbl{font-size:13px;color:var(--muted);letter-spacing:.01em}
 .maal .tal{font-size:clamp(42px,9vh,64px);font-weight:800;color:var(--accent-dark);line-height:1;font-variant-numeric:tabular-nums}
 .maal .info{margin-left:auto;text-align:right;font-size:13.5px;color:var(--muted);line-height:1.35}
 .maal .info b{color:var(--ink)}
@@ -50,7 +50,7 @@ header .stat b{color:#fff}
 .op:disabled{cursor:default;opacity:.6}
 
 .trin{flex:1;min-height:0;overflow:auto;padding:8px 14px}
-.trin h2{margin:0 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.trin h2{margin:0 0 4px;font-size:12px;color:var(--muted);letter-spacing:.01em}
 .trin ol{margin:0;padding:0;list-style:none;font-size:clamp(16px,2.8vh,20px);font-variant-numeric:tabular-nums}
 .trin li{padding:2px 0;border-top:1px solid #edf4f1}
 .trin li:first-child{border-top:0}
@@ -70,7 +70,7 @@ header .stat b{color:#fff}
 
 /* Historik */
 .hist{min-height:0;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.hist h2{margin:0;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.hist h2{margin:0;font-size:14px;color:var(--muted);letter-spacing:.01em}
 .hist .liste{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 6px}
 .dag{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:4px 2px;border-top:1px solid #edf4f1}
 .dag:first-child{border-top:0}

@@ -3,20 +3,20 @@
 *{box-sizing:border-box}
 .hero h1,.sidehoved h1{overflow-wrap:anywhere;max-width:100%}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Barlow',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+body{line-height:1.6;letter-spacing:.01em;word-spacing:.05em;margin:0;font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--accent-dark)}a:hover{color:var(--ink)}
-.disp{font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase}
+.disp{font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;}
 
 .topbar{background:#fff;border-bottom:5px solid var(--accent);padding:12px 48px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .topbar img{height:68px;width:auto;display:block}
 .topbar .fyld{flex:1 1 200px}
-.topbar p{margin:0;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:.3px}
+.topbar p{margin:0;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:.01em}
 
 .hero{background:var(--dark);color:#fff;padding:80px 48px 96px}
 .hero .ind{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
 .hero .tekst{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px}
-.hero .over{margin:0;font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
-.hero h1{margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(64px,13vw + 14px,112px);line-height:.92;text-transform:uppercase;letter-spacing:1px}
+.hero .over{margin:0;font-size:17px;font-weight:700;letter-spacing:.01em;color:var(--accent)}
+.hero h1{margin:0;font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;font-weight:700;font-size:clamp(44px,7vw + 8px,84px);line-height:1.1;letter-spacing:.01em}
 .hero h1 span,.sidehoved h1 span{color:var(--accent)}
 .hero .lead{margin:0;font-size:21px;line-height:1.5;color:var(--line);max-width:560px}
 .hero .billede{flex:1 1 360px;min-width:0;display:flex;justify-content:center}
@@ -29,12 +29,12 @@ a{color:var(--accent-dark)}a:hover{color:var(--ink)}
 .sidehoved .ind{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .crumb{font-size:16px;color:var(--line)}
 .crumb a{color:#fff;font-weight:600;text-decoration:none}.crumb a:hover{text-decoration:underline;color:#fff}
-.sidehoved h1{margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(52px,10vw + 12px,80px);line-height:.95;text-transform:uppercase;letter-spacing:1px}
+.sidehoved h1{margin:0;font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;font-weight:700;font-size:clamp(34px,6vw + 8px,56px);line-height:1.1;letter-spacing:.01em}
 
 .sektion{padding:80px 48px 96px;flex:1}
 .sektion.lav{padding-top:72px}
 .sektion .ind{max-width:1200px;margin:0 auto}
-.sektion h2{margin:0 0 10px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(40px,6vw,52px);text-transform:uppercase;letter-spacing:.5px}
+.sektion h2{margin:0 0 10px;font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;font-weight:700;font-size:clamp(30px,4vw + 8px,40px);line-height:1.15;letter-spacing:.01em}
 .sektion .intro{margin:0 0 40px;font-size:20px;line-height:1.5;color:var(--muted);max-width:720px}
 .gitter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
 
@@ -43,8 +43,8 @@ a{color:var(--accent-dark)}a:hover{color:var(--ink)}
 .kort .billede{background:var(--dark);height:210px}
 .kort .billede svg{width:100%;height:100%;display:block}
 .kort .krop{padding:28px;display:flex;flex-direction:column;gap:10px;flex:1}
-.mærke{align-self:flex-start;background:var(--pale);color:var(--accent-dark);font-size:14px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:5px 12px;border-radius:999px}
-.kort h3{margin:6px 0 0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:34px;text-transform:uppercase;letter-spacing:.4px}
+.mærke{align-self:flex-start;background:var(--pale);color:var(--accent-dark);font-size:14px;font-weight:700;letter-spacing:.01em;padding:5px 12px;border-radius:999px}
+.kort h3{margin:6px 0 0;font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;font-weight:700;font-size:26px;line-height:1.2;letter-spacing:.01em}
 .kort p{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
 .kort .go{margin-top:auto;padding-top:14px;font-size:18px;font-weight:700;color:var(--accent-dark)}
 
@@ -54,8 +54,8 @@ a{color:var(--accent-dark)}a:hover{color:var(--ink)}
 .kort.bred .krop{flex:1 1 320px;padding:32px}
 .kort.bred h3{font-size:38px}
 .taloeg{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.taloeg span{background:#fff;color:var(--ink);font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:34px;min-width:58px;height:70px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px}
-.maal{background:var(--accent);color:var(--ink);font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:28px;letter-spacing:1px;padding:4px 22px;border-radius:999px}
+.taloeg span{background:#fff;color:var(--ink);font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;font-weight:700;font-size:30px;min-width:58px;height:70px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px}
+.maal{background:var(--accent);color:var(--ink);font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;font-weight:700;font-size:26px;letter-spacing:.01em;padding:4px 22px;border-radius:999px}
 
 .fod{background:var(--dark);color:var(--line);padding:28px 48px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:16px;border-top:5px solid var(--accent)}
 .fod b{color:#fff}
