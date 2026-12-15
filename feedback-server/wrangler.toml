@@ -1,0 +1,13 @@
+name = "sea-skaermtjek-feedback"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Fjern kommentartegnene og indsæt dit KV-id, hvis du vil have grænser pr. minut og pr. dag (anbefalet).
+# [[kv_namespaces]]
+# binding = "RATE"
+# id = "INDSÆT-ID-HER"
+
+[vars]
+ALLOWED_ORIGIN = "https://DITBRUGERNAVN.github.io"   # kun din side må bruge serveren
+PR_MINUT = "30"
+PR_DAG = "400"

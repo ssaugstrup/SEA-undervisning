@@ -1,6 +1,6 @@
 /* Fælles tema for hele portalen (farver, skrift, knapper, oversigtskort) */
 :root{--accent-dark:#1d6f56;--pale:#e4f6ef;--muted:#4a5b59}
-body{font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif}
+body{font-family:'Lexend',Verdana,Tahoma,sans-serif}
 button,input,textarea,select{font-family:inherit}
 button.btn.primary,.btn.primary{color:var(--ink,#1d272d)}
 button.btn.primary:hover:not(:disabled),.btn.primary:hover:not(:disabled){background:#4cc4a0;border-color:#4cc4a0}
@@ -9,7 +9,7 @@ button.btn.primary:hover:not(:disabled),.btn.primary:hover:not(:disabled){backgr
 
 /* Oversigtskort (Lineære funktioner): samme udtryk som forsiden */
 .home{max-width:1296px;padding:64px 48px 90px}
-.home h2{font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;font-weight:700;font-size:clamp(30px,4vw + 8px,40px);line-height:1.15;letter-spacing:.01em;margin:0 0 10px}
+.home h2{font-family:'Lexend',Verdana,Tahoma,sans-serif;font-weight:700;font-size:clamp(30px,4vw + 8px,40px);line-height:1.15;letter-spacing:.01em;margin:0 0 10px}
 .home .sub{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 40px;max-width:720px}
 .home .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
 .hcard{padding:0;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
@@ -17,7 +17,7 @@ button.btn.primary:hover:not(:disabled),.btn.primary:hover:not(:disabled){backgr
 .hcard .bill{background:#1d272d;height:165px;flex:none}
 .hcard .bill svg{width:100%;height:100%;display:block}
 .hcard .krop{padding:24px 26px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
-.hcard h3{overflow-wrap:anywhere;margin:0;font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;font-weight:700;font-size:22px;line-height:1.25;letter-spacing:.01em}
+.hcard h3{overflow-wrap:anywhere;margin:0;font-family:'Lexend',Verdana,Tahoma,sans-serif;font-weight:700;font-size:22px;line-height:1.25;letter-spacing:.01em}
 .hcard p{font-size:17px;line-height:1.45;color:var(--muted)}
 .hcard .fr{margin-top:6px;font-size:15px}
 .hcard .go{margin-top:auto;padding-top:10px;font-size:18px;color:var(--accent-dark)}

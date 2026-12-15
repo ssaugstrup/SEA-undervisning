@@ -1,6 +1,6 @@
 :root{--bg:#eaf6f1;--card:#fff;--ink:#1d272d;--muted:#5a6b6a;--line:#cfe3db;--accent:#34ae89;--accent-dark:#278a6c;--dark:#1d272d;--good:#278a6c;--bad:#d6455d}
 *{box-sizing:border-box}
-body{line-height:1.55;letter-spacing:.01em;word-spacing:.05em;margin:0;font-family:'Atkinson Hyperlegible Next',Verdana,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+body{line-height:1.55;letter-spacing:.01em;word-spacing:.05em;margin:0;font-family:'Lexend',Verdana,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
 [hidden]{display:none!important}
 p{margin:6px 0}
 .muted{color:var(--muted)}
@@ -134,3 +134,11 @@ a.tilbage:hover{text-decoration:underline}
 .crumb{font-size:14px;color:#cfe3db;margin:0 0 6px}
 .crumb a{color:#fff;text-decoration:none;font-weight:600}
 .crumb a:hover{text-decoration:underline}
+
+/* sætningsstartere */
+.felt.saetningfelt{display:block;width:100%;margin:6px 0}
+.felt.saetningfelt label{display:block;margin-bottom:4px;font-weight:600}
+.felt textarea.saetning{font:inherit;font-size:18px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;width:100%;max-width:640px;min-height:64px;resize:vertical;line-height:1.5}
+.felt textarea.saetning:focus{outline:3px solid #bfe8da;border-color:var(--accent)}
+.felt textarea.saetning.rigtig{background:#effaf4;border-color:var(--good)}
+.felt textarea.saetning.forkert{background:#fff5f6;border-color:var(--bad)}

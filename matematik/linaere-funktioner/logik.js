@@ -348,23 +348,31 @@ function dPunkt(l,niv,a,b,p){
 }
 
 /* ---- Grafer ---- */
-function gitterpunkter(a,b){
+/* Punkter med hele koordinater, som kan aflæses i vinduet. Vinduet er 16 enheder bredt og højt med centrum (cx, cy).
+   Kun punkter med mindst 1 enhed til kanten tages med, så alt, der skal aflæses, ligger tydeligt inde i billedet. */
+function gitterpunkter(a,b,cx,cy){
+  cx=cx||0; cy=cy||0;
   var res=[];
-  for(var x=-8;x<=8;x++){
+  for(var x=cx-7;x<=cx+7;x++){
     var y=a*x+b;
-    if(Math.abs(y-Math.round(y))<1e-9 && Math.abs(y)<=8) res.push({x:x,y:Math.round(y)});
+    if(Math.abs(y-Math.round(y))<1e-9 && Math.abs(Math.round(y)-cy)<=7) res.push({x:x,y:Math.round(y)});
   }
   return res;
 }
+/* Niveau 1: nulpunktet ligger i midten. Niveau 2 og 3: vinduet forskydes (op til 3 enheder), så (0, 0) ikke altid er i midten.
+   Skæringen med y-aksen (0, b) skal stadig kunne ses og aflæses. */
 function genGraf(niveau,rng){
   var N=NIVEAUER[niveau-1];
-  for(var i=0;i<2000;i++){
+  for(var i=0;i<4000;i++){
     var a=vaelg(N.aVals,rng), b=tilfaeldig(N.bMin,N.bMax,rng);
-    var gp=gitterpunkter(a,b);
+    var cx=0, cy=0;
+    if(niveau>=2){ do{ cx=tilfaeldig(-3,3,rng); cy=tilfaeldig(-3,3,rng); }while(cx===0&&cy===0); }
+    if(Math.abs(b-cy)>6) continue;
+    var gp=gitterpunkter(a,b,cx,cy);
     if(gp.length<4) continue;
-    return {a:a,b:b,gp:gp};
+    return {a:a,b:b,gp:gp,cx:cx,cy:cy};
   }
-  return {a:1,b:1,gp:gitterpunkter(1,1)};
+  return {a:1,b:1,gp:gitterpunkter(1,1),cx:0,cy:0};
 }
 
 /* ---- Aktivitet 1: aflæs a og b ---- */
@@ -393,7 +401,7 @@ function genAflaesAB(niveau,rng){
       ];
       dele[3].regn=true;
     }
-    return {akt:'afl_ab',niveau:niveau,a:a,b:b,graf:{a:a,b:b,punkter:[],hjaelp:niveau===1,stoette:niveau===1},
+    return {akt:'afl_ab',niveau:niveau,a:a,b:b,graf:{a:a,b:b,cx:g.cx,cy:g.cy,punkter:[],hjaelp:niveau===1,stoette:niveau===1},
       intro:'Grafen herunder viser en lineær funktion med forskriften '+FN+' = ax + b.'+(niveau===1?' De stiplede støttestreger går 1 til højre og derefter op til grafen. Tæl, hvor mange felter den lodrette streg er, når du skal finde a.':''),dele:dele};
   }
 }
@@ -411,7 +419,7 @@ function genAflaesFS(niveau,rng){
     var k3=heltalIv(-9,-3,even,rng), p=punktOpg(a,b,even,rng);
     dele=[dForskrift('a',3,a,b,false), dFk('b',3,a,b,k3,'Beregn '), dNul('c',3,a,b), dPunkt('d',3,a,b,p)];
   }
-  return {akt:'afl_fs',niveau:niveau,a:a,b:b,graf:{a:a,b:b,punkter:[],hjaelp:niveau===1},
+  return {akt:'afl_fs',niveau:niveau,a:a,b:b,graf:{a:a,b:b,cx:g.cx,cy:g.cy,punkter:[],hjaelp:niveau===1},
     intro:'Grafen herunder er graf for en lineær funktion f. Funktionen er på formen '+FN+' = ax + b.',dele:dele};
 }
 
@@ -419,11 +427,11 @@ function genAflaesFS(niveau,rng){
 function genSkrivFS(niveau,rng){
   for(var i=0;i<4000;i++){
     var g=genGraf(niveau,rng), a=g.a, b=g.b;
-    var p=g.gp.filter(function(q){return q.x!==0 && Math.abs(q.x)<=7 && Math.abs(q.y)<=7;});
+    var p=g.gp.filter(function(q){return q.x!==0;});
     if(p.length<2) continue;
     var A=vaelg(p,rng), B=vaelg(p,rng);
     if(B.x-A.x<3) continue;
-    return opbygSkrivFS(niveau,a,b,A,B,rng);
+    return opbygSkrivFS(niveau,a,b,A,B,rng,g.cx,g.cy);
   }
   var gp=gitterpunkter(1,1).filter(function(q){return q.x!==0 && Math.abs(q.x)<=7 && Math.abs(q.y)<=7;});
   return opbygSkrivFS(niveau,1,1,gp[0],gp[gp.length-1],rng);
@@ -440,7 +448,7 @@ function dPunkter(l,niv,A,B){
       return {ok:false,besked:m,felterOk:ok};
     },[String(A.x),String(A.y),String(B.x),String(B.y)]);
 }
-function opbygSkrivFS(niveau,a,b,A,B,rng){
+function opbygSkrivFS(niveau,a,b,A,B,rng,cx,cy){
   var dx=B.x-A.x, dy=B.y-A.y, even=(a%1!==0), dele;
   function par(v){ return v<0?'('+v+')':String(v); }
   if(niveau===1){
@@ -477,7 +485,7 @@ function opbygSkrivFS(niveau,a,b,A,B,rng){
     dele[0].regn=true;
   }
   return {akt:'skriv_fs',niveau:niveau,a:a,b:b,A:A,B:B,
-    graf:{a:a,b:b,punkter:[{navn:'A',x:A.x,y:A.y},{navn:'B',x:B.x,y:B.y}],hjaelp:niveau===1},
+    graf:{a:a,b:b,cx:cx||0,cy:cy||0,punkter:[{navn:'A',x:A.x,y:A.y},{navn:'B',x:B.x,y:B.y}],hjaelp:niveau===1},
     intro:'Grafen herunder er graf for en lineær funktion. Punkterne A og B ligger på grafen.',dele:dele};
 }
 
@@ -518,6 +526,52 @@ function tOmvendt(l,niv,t,a,b,k){
     function(s){return tjekBeregn(s,k,'Sæt '+FN+' = '+fmt(y)+' ind i din forskrift og løs ligningen: træk b fra på begge sider, og del med a.');},[fm(k)]);
   d_.regn=true; return d_;
 }
+/* ---- Sætningsstartere (niveau 3): eleven fuldfører selv sætningen, og siden leder efter tal og nøgleord ---- */
+function tal_i_tekst(s){
+  var m=String(s).replace(/−/g,'-').match(/\d+(?:[.,]\d+)?/g)||[];
+  return m.map(function(x){ return parseFloat(x.replace(',','.')); });
+}
+function indeholder(s,ord){
+  var l=String(s).toLowerCase();
+  return ord.some(function(o){ return l.indexOf(o)>=0; });
+}
+var ORD_STIGER=['stiger','stige','vokser','vokse','større','øges','øger','forøges','mere','plus','lægges','lægger','kommer','tilføj','ekstra','koster','betaler','sætter','tjener','tager','op med','stigning'];
+var ORD_FALDER=['falder','falde','mindre','aftager','formindsk','minus','trækkes','trækker','nedgang','ned med','taber','mister','bruger','brugt','forbruger','svinder','tømmes','spares','færre'];
+var ORD_HVER=['hver','pr.','pr ','per ','for én','for en ','for 1','1 gang','med 1','med én','med en ','ad gangen','enhed','x bliver','x stiger','x vokser','x er 1','når x'];
+var ORD_START=['start','begynd','fra første','i forvejen','til at starte','grund','indledende','når x er 0','når x=0','x = 0','x=0','nul','før','allerede','har på','gebyr','abonnement','udgangspunkt','i starten','oprindelig'];
+function saetningsDel(l,t,a,aAbs,b){
+  var stig=a>0;
+  var modelA='Tallet a = '+fmt(a)+' betyder, at '+t.ynavn+' '+(stig?'stiger':'falder')+' med '+fmt(aAbs)+' '+t.yenhed+', hver gang x bliver 1 større.';
+  var modelB='Tallet b = '+fmt(b)+' betyder, at '+t.ynavn+' er '+fmt(b)+' '+t.yenhed+', når x er 0 (fra start).';
+  return del(l,'Fuldfør sætningerne med dine egne ord. Brug tallet og forklar, hvad det betyder her.',
+    [felt('Tallet a = '+fmt(a)+' betyder, at','','saetning'),felt('Tallet b = '+fmt(b)+' betyder, at','','saetning')],
+    'a: Hvad sker der med '+t.ynavn+', hver gang x bliver 1 større? Stiger eller falder det, og hvor meget? b: Hvad er '+t.ynavn+', når x er 0, altså fra start?',
+    function(s){
+      var A=s[0]||'', B=s[1]||'', ok=[false,false], bes=[];
+      /* a */
+      if(!A.trim()) bes.push('Skriv, hvad a betyder: hvad sker der med '+t.ynavn+', hver gang x bliver 1 større?');
+      else {
+        var tA=tal_i_tekst(A), harTalA=tA.some(function(v){return near(v,aAbs);});
+        var rigtigRet=indeholder(A,stig?ORD_STIGER:ORD_FALDER), forkertRet=indeholder(A,stig?ORD_FALDER:ORD_STIGER);
+        var hver=indeholder(A,ORD_HVER);
+        if(!harTalA) bes.push('a: Brug tallet '+fmt(aAbs)+' i din sætning.');
+        else if(forkertRet&&!rigtigRet) bes.push('a: Tjek retningen. '+t.ynavn.charAt(0).toUpperCase()+t.ynavn.slice(1)+' '+(stig?'stiger':'falder')+', når x bliver 1 større.');
+        else if(!rigtigRet) bes.push('a: Skriv, om '+t.ynavn+' stiger eller falder, når x bliver 1 større.');
+        else if(!hver) bes.push('a: Skriv også, hvornår det sker: hver gang x bliver 1 større.');
+        else ok[0]=true;
+      }
+      /* b */
+      if(!B.trim()) bes.push('Skriv, hvad b betyder: hvad er '+t.ynavn+', når x er 0?');
+      else {
+        var tB=tal_i_tekst(B), harTalB=tB.some(function(v){return near(v,b);});
+        if(!harTalB) bes.push('b: Brug tallet '+fmt(b)+' i din sætning.');
+        else if(!indeholder(B,ORD_START)) bes.push('b: Skriv, at det er startværdien, altså det, man har, når x er 0.');
+        else ok[1]=true;
+      }
+      var alt=ok[0]&&ok[1];
+      return {ok:alt,felterOk:ok,besked:alt?'Rigtigt. Du har forklaret både a og b med dine egne ord.':bes.join(' ')+' (Siden leder efter bestemte ord, så prøv gerne en anden formulering, hvis du mener, at dit svar er rigtigt, eller meld pas og få et eksempel.)'};
+    },[modelA,modelB]);
+}
 function opbygTekst(niveau,t,a,aAbs,b,k,k2,omvendt,rng){
   var dele;
   var hintB=H(niveau,'b er startværdien, altså værdien af f(x), når x = 0. Led efter ord som start, grundbeløb eller fra start.','b er startværdien (x = 0).');
@@ -544,15 +598,17 @@ function opbygTekst(niveau,t,a,aAbs,b,k,k2,omvendt,rng){
       del('a','Find b og a i teksten.',[felt('b =',t.enhedB),felt('a =',t.enhedA)],hintB+' '+hintA,function(s){ var r=tjekAogB([s[1],s[0]],a,b,true); if(r.felterOk) r.felterOk=[r.felterOk[1],r.felterOk[0]]; return r; },[fm(b),fm(a)]),
       dForskrift('b',2,a,b,true), tVaerdi('c',2,t,a,b,k), tOmvendt('d',2,t,a,b,k2)
     ];
-  } else {
+    /* e) Hvad fortæller a? (flyttet hertil fra niveau 3) */
     var rigtigt='Hvor meget '+t.ynavn+' ændrer sig, når x bliver 1 større';
     var valg=blandListe([rigtigt,'Værdien af '+t.ynavn+', når x er 0','Den største værdi, x kan have'],rng);
+    dele.push(del('e','Hvad fortæller tallet a i denne sammenhæng?',[felt('a fortæller','','valg',valg)],'Tænk på, hvad der sker med '+t.ynavn+', når x vokser med 1.',function(s){
+      if(s[0]===rigtigt) return {ok:true,besked:'Rigtigt. a er ændringen i '+t.ynavn+' for hver gang x bliver 1 større'+(a<0?' (negativ, fordi den falder)':'')+'.'};
+      return {ok:false,besked:'Ikke helt. b er startværdien (x = 0). a er ændringen i '+FN+', når x bliver 1 større.'};
+    },[rigtigt]));
+  } else {
     dele=[
       dForskrift('a',3,a,b,true), tVaerdi('b',3,t,a,b,k), tOmvendt('c',3,t,a,b,k2),
-      del('d','Hvad fortæller tallet a i denne sammenhæng?',[felt('a fortæller','','valg',valg)],'Tænk på, hvad der sker med '+t.ynavn+', når x vokser med 1.',function(s){
-        if(s[0]===rigtigt) return {ok:true,besked:'Rigtigt. a er ændringen i '+t.ynavn+' for hver gang x bliver 1 større'+(a<0?' (negativ, fordi den falder)':'')+'.'};
-        return {ok:false,besked:'Ikke helt. b er startværdien (x = 0). a er ændringen i '+FN+', når x bliver 1 større.'};
-      },[rigtigt])
+      saetningsDel('d',t,a,aAbs,b)
     ];
   }
   return {akt:'tekst_fs',niveau:niveau,a:a,b:b,skabelon:t.id,k:k,graf:null,

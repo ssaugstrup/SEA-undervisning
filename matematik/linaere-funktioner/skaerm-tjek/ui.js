@@ -270,7 +270,7 @@
     var r=$('opgvalg'); r.innerHTML='';
     OPG.forEach(function(o,i){
       var b=el('button','opt'+(E.opg===i?' on':''),o.navn); b.type='button';
-      b.onclick=function(){ if(E.opg===i) return; E.opg=i; E.svar={}; E.talt=false; $('vurdering').hidden=true; byggOpgvalg(); byggEgenListe(); };
+      b.onclick=function(){ if(E.opg===i) return; E.opg=i; E.svar={}; E.talt=false; $('vurdering').hidden=true; aiNulstil(); byggOpgvalg(); byggEgenListe(); };
       r.appendChild(b);
     });
     $('egenOpg').textContent=OPG[E.opg].tekst;
@@ -321,11 +321,11 @@
   function saetBillede(file){
     if(E.url){ try{ URL.revokeObjectURL(E.url); }catch(e){} }
     E.url=URL.createObjectURL(file); E.fuld=false; E.talt=false; E.svar={}; $('vurdering').hidden=true;
-    visBillede(); byggEgenListe();
+    aiNulstil(); visBillede(); byggEgenListe(); aiTilstand();
   }
   $('fjernKnap').onclick=function(){
     if(E.url){ try{ URL.revokeObjectURL(E.url); }catch(e){} }
-    E.url=null; E.svar={}; E.talt=false; $('vurdering').hidden=true; visBillede(); byggEgenListe();
+    E.url=null; E.svar={}; E.talt=false; $('vurdering').hidden=true; aiNulstil(); visBillede(); byggEgenListe(); aiTilstand();
   };
   document.addEventListener('paste',function(e){
     if($('egenView').hidden) return;
@@ -369,6 +369,77 @@
     v.scrollIntoView({behavior:'smooth',block:'nearest'});
   };
 
+  /* ---------- Feedback fra Claude ---------- */
+  var KODENOEGLE='sea_skaerm_kode';
+  function aiKlar(){ return typeof FEEDBACK_URL==='string' && !!FEEDBACK_URL; }
+  function aiTilstand(){
+    $('aiBoks').hidden=!aiKlar();
+    if(!aiKlar()) return;
+    $('aiKnap').disabled=!E.url;
+    $('aiKnap').title=E.url?'':'Sæt først et billede ind';
+    var kode=''; try{ kode=localStorage.getItem(KODENOEGLE)||''; }catch(e){}
+    $('aiKode').value=kode; $('aiKodeRk').hidden=(FEEDBACK_URL==='demo'||!!kode);
+  }
+  function aiNulstil(){ var f=$('aiFb'); f.hidden=true; f.innerHTML=''; }
+  function formindsk(url,cb){
+    var img=new Image();
+    img.onload=function(){
+      var s=Math.min(1,1568/Math.max(img.naturalWidth,img.naturalHeight)), c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.naturalWidth*s)); c.height=Math.max(1,Math.round(img.naturalHeight*s));
+      var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+      cb(c.toDataURL('image/jpeg',0.85));
+    };
+    img.onerror=function(){ cb(null); };
+    img.src=url;
+  }
+  function aiVis(d,krav){
+    var f=$('aiFb'); f.hidden=false; f.innerHTML='';
+    if(d.ikke_et_skaermbillede){ f.appendChild(el('div','fejlbesked','Det ligner ikke et skærmbillede af en graf fra GeoGebra. Sæt det rigtige billede ind og prøv igen.')); return; }
+    if(d.samlet) f.appendChild(el('div','samlet',d.samlet));
+    var byId={}; krav.forEach(function(k){ byId[k.id]=k; });
+    var ok=[]; var skalRettes=0;
+    d.vurdering.forEach(function(v){
+      var k=byId[v.id]; if(!k) return;
+      if(v.status==='ok'){ ok.push(k.krav); return; }
+      skalRettes++;
+      var p=el('div','pkt '+v.status); p.appendChild(el('b','',k.krav+(v.status==='usikker'?' (kan ikke afgøres på billedet)':'')));
+      if(v.kommentar) p.appendChild(el('div','',v.kommentar));
+      p.appendChild(el('div','sadan','Sådan: '+k.ret));
+      f.appendChild(p);
+    });
+    if(!skalRettes) f.appendChild(el('div','pkt',"Claude kan ikke se noget, der skal rettes. Husk selv billedtekst og konklusion i besvarelsen."));
+    if(ok.length){ var dt=document.createElement('details'); dt.appendChild(el('summary','',ok.length+' krav ser fine ud')); var u=el('ul'); ok.forEach(function(t){ u.appendChild(el('li','',t)); }); dt.appendChild(u); f.appendChild(dt); }
+    f.appendChild(el('p','note','Billedtekst og konklusion i besvarelsen kan Claude ikke se på billedet. Tjek selv: '+TEKSTKRAV.krav));
+  }
+  function aiFejl(t){ var f=$('aiFb'); f.hidden=false; f.innerHTML=''; f.appendChild(el('div','fejlbesked',t)); }
+  function demoSvar(krav){
+    var v=krav.map(function(k,i){ return i===0?{id:k.id,status:'mangler',kommentar:'Eksempel: Det her er kun en demo, ikke en rigtig vurdering.'}:{id:k.id,status:i%3===0?'usikker':'ok',kommentar:''}; });
+    return {ikke_et_skaermbillede:false,vurdering:v,samlet:'DEMO: Sådan ser feedbacken ud, når serveren er sat op. Billedet er ikke blevet vurderet.'};
+  }
+  $('aiKnap').onclick=function(){
+    if(!E.url||!aiKlar()) return;
+    var krav=egenKrav().filter(function(k){ return k.id!==TEKSTKRAV.id; });
+    var kode=$('aiKode').value.trim();
+    if(FEEDBACK_URL!=='demo'&&!kode){ aiFejl('Skriv koden fra din lærer først.'); $('aiKodeRk').hidden=false; $('aiKode').focus(); return; }
+    var kn=$('aiKnap'); kn.disabled=true; kn.textContent='Claude kigger på billedet …';
+    aiNulstil();
+    function slut(){ kn.textContent='Få feedback igen'; kn.disabled=!E.url; }
+    function laes(d){ if(!E.talt){ E.talt=true; G.egne++; gem(); visStat(); } aiVis(d,krav); $('aiFb').scrollIntoView({behavior:'smooth',block:'nearest'}); }
+    if(FEEDBACK_URL==='demo'){ setTimeout(function(){ laes(demoSvar(krav)); slut(); },900); return; }
+    formindsk(E.url,function(dataurl){
+      if(!dataurl){ aiFejl('Billedet kunne ikke læses. Prøv at gemme det som png og sæt det ind igen.'); slut(); return; }
+      fetch(FEEDBACK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kode:kode,billede:dataurl,opgave:OPG[E.opg].tekst,krav:krav.map(function(k){ return {id:k.id,krav:k.krav}; })})})
+        .then(function(r){ return r.json().then(function(d){ return {r:r,d:d}; }); })
+        .then(function(x){
+          if(x.r.status===401){ try{ localStorage.removeItem(KODENOEGLE); }catch(e){} $('aiKodeRk').hidden=false; aiFejl('Forkert kode. Spørg din lærer.'); }
+          else if(!x.r.ok||!x.d||!x.d.vurdering){ aiFejl((x.d&&x.d.fejl)||'Noget gik galt. Prøv igen om lidt.'); }
+          else { try{ localStorage.setItem(KODENOEGLE,kode); }catch(e){} laes(x.d); }
+          slut();
+        })
+        .catch(function(){ aiFejl('Kunne ikke komme i kontakt med feedback-tjenesten. Tjek internettet, og prøv igen.'); slut(); });
+    });
+  };
+
   /* ---------- Faner ---------- */
   var S={fane:'teori'};
   function visFane(f){
@@ -403,6 +474,6 @@
   }
   $('nulstilKnap').onclick=nulstilDialog;
 
-  byggTeori(); byggProve(); visStat(); nyttBillede(); byggOpgvalg(); byggEgenListe(); visBillede();
+  byggTeori(); byggProve(); visStat(); nyttBillede(); byggOpgvalg(); byggEgenListe(); visBillede(); aiTilstand();
   window.__side={F:F,E:E,G:G,tjekFind:tjekFind,nyttBillede:nyttBillede,mock:mock,EKS:EKS,saetBillede:saetBillede};
 })();

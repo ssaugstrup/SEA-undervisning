@@ -215,7 +215,8 @@
       'Er a en halv, fx 0,5, så gå 2 til højre og 1 op.']},
     {h:'Sådan bruger du Graf-jagt',p:[
       'Niveau 1: Brug skyderne til a og b, eller træk i punkt B, mens A er låst i (0, b).',
-      'Niveau 2 og 3: Træk i begge punkter, så linjen går gennem de to punkter, du har fundet.',
+      'Niveau 2: Træk i begge punkter, så linjen går gennem de to punkter, du har fundet.',
+      'Niveau 3: Samme opgave, men akserne går i spring af 5, og du kan ikke se forskriften for din linje. Her er b et tal i 5-tabellen, og a kan være et halvt tal.',
       'Punkterne snapper til nettet. Sæt dem i skæringspunkter, og husk at x står først i et punkt.',
       'Sidder du fast, så brug knappen Hint. På niveau 3 og i prøvemodus koster et hint: Åbner du det, før du tjekker, tæller opgaven ikke som rigtig første forsøg.',
       'Prøvemodus "Kun ét forsøg" træner prøven: Du kan kun tjekke én gang, og så låses grafen.']},

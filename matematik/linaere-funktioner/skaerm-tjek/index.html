@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9./10. klasse Matematik – Skærmbillede-tjek</title>
-<link rel="stylesheet" href="../../../faelles/fonter.css">
+<link rel="stylesheet" href="../../../faelles/fonter.css?v=20261216">
 <link rel="stylesheet" href="skaerm-tjek.css">
-<link rel="stylesheet" href="../../../faelles/tema.css">
-<link rel="stylesheet" href="../../../faelles/app.css">
+<link rel="stylesheet" href="../../../faelles/tema.css?v=20261216">
+<link rel="stylesheet" href="../../../faelles/app.css?v=20261216">
 </head>
 <body>
 
@@ -64,6 +64,13 @@
       <h2>Vælg opgave</h2>
       <div class="opts opgvalg" id="opgvalg"></div>
       <p class="opgtekst" id="egenOpg" style="margin-top:8px"></p>
+    </div>
+    <div class="card" id="aiBoks" hidden>
+      <h2>Få feedback fra Claude</h2>
+      <p class="note" style="margin:0 0 6px">Claude ser dit billede og siger, hvilke krav det ikke opfylder. Billedet bliver ikke gemt. Tag ikke navne eller personer med på billedet. Claude kan tage fejl, så brug det som hjælp og ikke som facit.</p>
+      <div id="aiKodeRk" class="aikode"><label for="aiKode">Kode fra din lærer</label><input id="aiKode" type="password" autocomplete="off"></div>
+      <button class="btn primary" id="aiKnap" type="button" disabled>Få feedback</button>
+      <div id="aiFb" class="aifb" hidden aria-live="polite"></div>
     </div>
     <div class="card" id="listeKort">
       <h2>Tjek dit billede</h2>

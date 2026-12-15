@@ -9,7 +9,7 @@
 var NIVEAUER = [
   {id:1, navn:'Niveau 1', modes:['skyder','laast'], algebra:true, step:1, tekst:'Med hjælp: skydere eller et låst punkt. Du kan se din linjes forskrift.', aVals:[1,2,3], bMin:1, bMax:6},
   {id:2, navn:'Niveau 2', modes:['punkter'], algebra:true, step:1, tekst:'Træk i punkterne. Du kan se koordinater og din linjes forskrift. Også negative tal.', aVals:[-3,-2,-1,1,2,3], bMin:-6, bMax:6},
-  {id:3, navn:'Niveau 3', modes:['punkter'], algebra:false, step:1, tekst:'Træk i punkterne. Du kan kun se koordinaterne. Også halve tal.', aVals:[-3,-2,-1.5,-1,-0.5,0.5,1,1.5,2,3], bMin:-6, bMax:6}
+  {id:3, navn:'Niveau 3', modes:['punkter'], algebra:false, step:5, tekst:'Svær: akserne går i spring af 5, og du kan kun se koordinaterne. Også halve tal.', aVals:[-3,-2,-1.5,-1,-0.5,0.5,1,1.5,2,3], bMin:-6, bMax:6}
 ];
 var TOL=0.25; /* hvor langt (i enheder) et punkt må ligge fra den rigtige graf, gange step */
 
@@ -99,6 +99,7 @@ function hintTekst(opg){
   if(opg.mode==='skyder') return 'I forskriften f(x) = ax + b er a tallet foran x, og b er tallet, der står alene. Prøv at flytte skyderne ét ad gangen og se, hvad der sker med linjen: Hvad gør a? Hvad gør b?';
   if(opg.mode==='laast') return 'A ligger allerede, hvor grafen skærer y-aksen. Gå 1 til højre fra A, og gå så a op (eller ned, hvis a er negativ). Dér ligger et punkt mere på grafen. Træk B derhen.';
   if(opg.niveau===2) return 'Din linjes forskrift står i venstre side. Flyt punkterne, til den bliver helt ens med f(x). Start med at sætte et punkt, hvor grafen skærer y-aksen (x = 0).';
+  if(opg.step>1) return 'Husk, at hvert kvadrat er '+opg.step+' både på x-aksen og y-aksen. Find b, og sæt det ene punkt i (0, b). a gælder for 1 til højre, så hvis du går '+opg.step+' til højre, går grafen '+opg.step+' · a op (eller ned, hvis a er negativ). Er a et halvt tal, kan du gå '+(2*opg.step)+' til højre. Falder punktet uden for billedet, så gå mod venstre i stedet.';
   return 'Find b og a i forskriften. Sæt det ene punkt i (0, b), og brug a til at finde det næste.';
 }
 /* Størrelse på koordinatsystemet, så 1 enhed på x-aksen er lige så lang som 1 enhed på y-aksen. */

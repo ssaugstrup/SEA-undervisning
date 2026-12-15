@@ -243,6 +243,9 @@ function startApp(){
           inp=document.createElement('select');
           var o0=el('option','','Vælg …'); o0.value=''; inp.appendChild(o0);
           f.valg.forEach(function(v){ var o=el('option','',v); o.value=v; inp.appendChild(o); });
+        } else if(f.type==='saetning'){
+          inp=document.createElement('textarea'); inp.rows=2; inp.className='saetning'; inp.spellcheck=true;
+          inp.placeholder='… skriv resten af sætningen her'; w.className='felt saetningfelt';
         } else {
           inp=document.createElement('input'); inp.type='text'; inp.autocomplete='off'; inp.spellcheck=false;
           inp.setAttribute('autocapitalize','none'); inp.setAttribute('inputmode','text');
@@ -252,10 +255,10 @@ function startApp(){
         if(s.svar[j]!==undefined) inp.value=s.svar[j];
         inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); tjekAlle(); } });
         var pv=el('span','preview pretty'); pv.hidden=true;
-        var opdPv=function(){ var v=inp.value; if(f.type!=='valg'&&/[\/^*]/.test(v)){ pv.innerHTML='<small>Skrives pænt:</small>'+prydMatematik(v); pv.hidden=false; } else { pv.hidden=true; } };
+        var opdPv=function(){ var v=inp.value; if(f.type!=='valg'&&f.type!=='saetning'&&/[\/^*]/.test(v)){ pv.innerHTML='<small>Skrives pænt:</small>'+prydMatematik(v); pv.hidden=false; } else { pv.hidden=true; } };
         var gemSvar=function(){ s.svar[j]=inp.value; opdPv(); gem(); };
         inp.addEventListener('input',gemSvar); inp.addEventListener('change',gemSvar);
-        if(f.type!=='valg') inp.addEventListener('focus',function(){ flytTb(inp,fl); });
+        if(f.type!=='valg'&&f.type!=='saetning') inp.addEventListener('focus',function(){ flytTb(inp,fl); });
         w.appendChild(inp);
         if(f.enhed) w.appendChild(el('span','enh',f.enhed));
         w.appendChild(pv); opdPv();
