@@ -89,6 +89,33 @@ var AKTIVITETER = [
     eksempel:null},
    opgaver:[{id:'tekst', fane:'Forskrift fra tekst', titel:'Forskrift ud fra tekst (trin 6)', beskrivelse:'Find a og b i en tekst, opstil funktionen og brug den.', gen:genTekst, niveauer:true}]},
 
+  {id:'stykvis', titel:'Stykvise funktioner (trin 7)', kort:'Funktioner med flere regler: aflæs spring, opstil Hvis(…) og sammenlign tilbud.',
+   teori:{sektioner:[
+     {h:'Én funktion, flere regler',p:[
+       'En stykvis funktion har forskellige forskrifter i forskellige intervaller. Hvert stykke er en lineær funktion ax + b.',
+       'Eksempel: Prisen på en taxa skifter, når turen bliver lang. De første 4 km har én pris pr. km, og derefter har man en anden.']},
+     {h:'Skillepunkt, spring og knæk',p:[
+       'Det sted, hvor reglen skifter, kaldes skillepunktet. Er der et spring i grafen, hænger de to stykker ikke sammen.',
+       'Et knæk betyder, at grafen hænger sammen, men at hældningen ændrer sig.']},
+     {h:'Åben og lukket cirkel',p:[
+       'En lukket (udfyldt) cirkel betyder, at punktet hører til grafen. En åben cirkel betyder, at punktet ikke hører til.',
+       'I skillepunktet hører punktet til det stykke, hvor cirklen er lukket.']},
+     {h:'Skriv funktionen i GeoGebra',p:[
+       'Hvis(x < 4, 20x + 30, 8x + 88) betyder: Er x mindre end 4, bruger man 20x + 30. Ellers bruger man 8x + 88.',
+       'Er der tre stykker, skriver man en betingelse mere: Hvis(x < 4, 20x + 30, x < 7, 8x + 88, 12x + 50).',
+       'Betingelserne tjekkes fra venstre mod højre. x < 4 betyder, at 4 selv hører til det næste stykke.',
+       'Brug punktum som decimaltegn inde i Hvis, fx 0.5x.']},
+     {h:'Find a og b i et stykke',p:[
+       'a er ændringen pr. enhed (for hver) i stykket.',
+       'b er det tal, linjen ville have ved x = 0. Du finder det ved at tage værdien i stykkets start og trække a · (stykkets start) fra: b = y − a · x.',
+       'Eksempel: Fra x = 4 er prisen 120 kr, og den stiger 8 kr for hver km. Så b = 120 − 8 · 4 = 88.']},
+     {h:'Beregn f(k) og find x',p:[
+       'Find først det stykke, k ligger i. Sæt så k ind i det stykkes forskrift.',
+       'Lige i skillepunktet gælder det stykke, hvor x er med i intervallet (efter x < 4 er det det næste).',
+       'For at finde x, når f(x) er givet, løser man en ligning i det stykke, hvor værdien kan ligge. Tjek bagefter, at x ligger i stykkets interval.']}],
+    eksempel:{styk:function(){ return sEksempel(); },tekst:'Eksempel: Taxa. De første 4 km stiger prisen med 20 kr for hver km. Ved 4 km springer prisen, og derefter stiger den med 8 kr for hver km. Den lukkede cirkel i x = 4 hører til grafen.'}},
+   opgaver:[{id:'stykvis', fane:'Stykvise funktioner', titel:'Stykvise funktioner (trin 7)', beskrivelse:'Aflæs spring, opstil Hvis(…) og sammenlign tilbud.', gen:function(n,r){ return genStykvis(n,r); }, niveauer:true}]},
+
   {id:'graf_jagt', titel:'Graf-jagt', kort:'Træk i punkter eller skydere i GeoGebra, så linjen bliver grafen for funktionen.', side:'graf-jagt/index.html', statNoegle:'sea_graf_jagt_v1', opgaver:[]},
   {id:'skaerm_tjek', titel:'Skærmbillede-tjek', kort:'Hvilke fejl og mangler har et GeoGebra-skærmbillede, når det skal sættes ind i en opgave? Find fejlene, og tjek bagefter dit eget billede.', side:'skaerm-tjek/index.html', statNoegle:'sea_skaerm_v1', opgaver:[]},
   {id:'blandet', titel:'Blandet prøveoplæg', kort:'Alle opgavetyper i ét oplæg.', kommerSnart:true, opgaver:[]}

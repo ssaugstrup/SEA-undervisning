@@ -92,7 +92,10 @@ function startApp(){
     c.appendChild(el('p','muted','Læs teorien først. Tryk derefter på fanen med opgaver.')).style.fontSize='14px';
     byggStat();
     var gc=$('grafCard');
-    if(T.eksempel&&T.eksempel.graf){
+    if(T.eksempel&&T.eksempel.styk){
+      gc.hidden=false; gc.innerHTML=tegnStykGraf(T.eksempel.styk());
+      gc.appendChild(el('p','grafnote',T.eksempel.tekst)); $('app').className='layout';
+    } else if(T.eksempel&&T.eksempel.graf){
       gc.hidden=false; gc.innerHTML=tegnGraf(T.eksempel.graf);
       var n=el('p','grafnote',T.eksempel.tekst); gc.appendChild(n);
       $('app').className='layout';
@@ -152,7 +155,7 @@ function startApp(){
         r.appendChild(b);
       });
       c.appendChild(r);
-      c.appendChild(el('p','muted',NIVEAUER[niveauNu()-1].beskrivelse)).style.fontSize='13px';
+      c.appendChild(el('p','muted',S.opg.niveauTekst||NIVEAUER[niveauNu()-1].beskrivelse)).style.fontSize='13px';
     }
     var h2=el('h3','','Prøvemodus'); h2.style.marginTop='14px'; c.appendChild(h2);
     var eb=el('button','opt'+(S.saved.een?' on':''),'Kun ét forsøg'); eb.type='button';
@@ -179,7 +182,9 @@ function startApp(){
   }
   function byggGraf(){
     var c=$('grafCard');
-    if(S.opg.graf){ c.hidden=false; c.innerHTML=tegnGraf(S.opg.graf); $('app').className='layout'; }
+    if(S.opg.live){ c.hidden=false; $('app').className='layout'; stykLiveStart(c,S.opg); }
+    else if(S.opg.graf&&S.opg.graf.styk){ c.hidden=false; c.innerHTML=tegnStykGraf(S.opg.graf); $('app').className='layout'; }
+    else if(S.opg.graf){ c.hidden=false; c.innerHTML=tegnGraf(S.opg.graf); $('app').className='layout'; }
     else { c.hidden=true; c.innerHTML=''; $('app').className='layout nograf'; }
   }
   function st(i){ if(!S.saved.dele[i]) S.saved.dele[i]={svar:[],tjekket:false,rigtig:false,foerste:false,pas:false,hint:false}; return S.saved.dele[i]; }
@@ -200,7 +205,7 @@ function startApp(){
   }
  function maakTb(){
     var t=el('div','mtool');
-    ['\u2212','\u00b7','/','^','(',')','x','='].forEach(function(sym){
+    ['\u2212','\u00b7','/','^','(',')','x','='].concat((S.opg&&S.opg.verktoej)||[]).forEach(function(sym){
       var b=el('button','',sym); b.type='button'; b.tabIndex=-1;
       b.title=sym==='/'?'Brøk (skriv fx 1/2)':(sym==='^'?'Potens (skriv fx x^2)':(sym==='\u00b7'?'Gange':'Indsæt '+sym));
       b.addEventListener('pointerdown',function(e){ e.preventDefault(); });
@@ -292,6 +297,7 @@ function startApp(){
     h.appendChild(kr);
     h.appendChild(el('p','muted','Skriv dine svar og tryk på Tjek mine svar. Du kan også trykke Enter. Under svarfeltet er der knapper til −, gange, brøk (/) og potens (^), og knappen Regn her åbner en kladde til mellemregninger. Dine svar og din kladde bliver gemt, når du skifter side.')).style.fontSize='13px';
     S.succesEl=el('div','succes'); S.succesEl.hidden=true; h.appendChild(S.succesEl);
+    if(opg.live&&S.ui[opg.live.del]) stykLiveBind(S.ui[opg.live.del].inputs,opg);
     /* gendan status for delopgaver, der allerede er tjekket */
     opg.dele.forEach(function(d,i){
       var s=st(i), u=S.ui[i];

@@ -142,3 +142,8 @@ a.tilbage:hover{text-decoration:underline}
 .felt textarea.saetning:focus{outline:3px solid #bfe8da;border-color:var(--accent)}
 .felt textarea.saetning.rigtig{background:#effaf4;border-color:var(--good)}
 .felt textarea.saetning.forkert{background:#fff5f6;border-color:var(--bad)}
+
+/* stykvise funktioner: levende graf */
+.stykLive{width:100%}
+.stykLive .ggbStyk{width:100%;overflow:hidden;border-radius:12px}
+.stykLive .svgStyk svg{width:100%;height:auto;display:block}
